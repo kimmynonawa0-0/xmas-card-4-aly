@@ -15,9 +15,8 @@ type RightPageProps = {
 export function RightPage({ content, editing, onFieldChange, notes, onAddNote, onDeleteNote }: RightPageProps) {
   return (
     <div className="right-page">
-      <div className="text-patch right-page__title-patch">
-        <div className="text-patch__blur" aria-hidden="true" />
-        <div className="text-patch__content">
+      <div className="text-slot right-page__title-slot">
+        <div className="text-slot__content">
           <EditableText
             className="right-page__title"
             value={content.insideTitle}
@@ -28,9 +27,8 @@ export function RightPage({ content, editing, onFieldChange, notes, onAddNote, o
         </div>
       </div>
 
-      <div className="text-patch right-page__date-patch">
-        <div className="text-patch__blur" aria-hidden="true" />
-        <div className="text-patch__content">
+      <div className="text-slot right-page__date-slot">
+        <div className="text-slot__content">
           <EditableText
             className="right-page__date"
             value={content.insideDate}
@@ -41,9 +39,8 @@ export function RightPage({ content, editing, onFieldChange, notes, onAddNote, o
         </div>
       </div>
 
-      <div className="text-patch right-page__letter-patch">
-        <div className="text-patch__blur" aria-hidden="true" />
-        <div className="text-patch__content">
+      <div className="text-slot right-page__letter-slot">
+        <div className="text-slot__content">
           <EditableText
             className="letter-box__text"
             value={content.letter}
@@ -55,9 +52,8 @@ export function RightPage({ content, editing, onFieldChange, notes, onAddNote, o
         </div>
       </div>
 
-      <div className="text-patch right-page__wall-title-patch">
-        <div className="text-patch__blur" aria-hidden="true" />
-        <div className="text-patch__content">
+      <div className="text-slot right-page__wall-title-slot">
+        <div className="text-slot__content">
           <EditableText
             className="wall-box__title"
             value={content.wallTitle}

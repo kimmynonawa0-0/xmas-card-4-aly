@@ -32,6 +32,9 @@ export function CardScene({ content, editing, onFieldChange, notes, onAddNote, o
 
   return (
     <div className="card-scene">
+      <span className="visually-hidden" role="status">
+        {open ? 'Christmas notebook opened' : 'Christmas notebook closed'}
+      </span>
       <motion.div
         className="card-spread"
         data-state={state}

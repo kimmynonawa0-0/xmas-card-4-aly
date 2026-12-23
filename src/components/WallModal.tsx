@@ -10,13 +10,27 @@ type WallModalProps = {
   onDeleteNote: (id: string) => void;
 };
 
+const focusableSelector =
+  'button:not([disabled]), textarea:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+
 export function WallModal({ title, notes, onClose, onSubmit, onDeleteNote }: WallModalProps) {
   const [draft, setDraft] = useState('');
   const [error, setError] = useState<string | null>(null);
   const composerRef = useRef<HTMLTextAreaElement | null>(null);
+  const panelRef = useRef<HTMLElement | null>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    previouslyFocusedRef.current = document.activeElement as HTMLElement | null;
     composerRef.current?.focus();
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previouslyFocusedRef.current?.focus?.();
+    };
   }, []);
 
   useEffect(() => {
@@ -30,6 +44,39 @@ export function WallModal({ title, notes, onClose, onSubmit, onDeleteNote }: Wal
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
+  const trapFocus = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Escape') {
+      onClose();
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+
+    const panel = panelRef.current;
+    if (!panel) return;
+
+    const focusable = Array.from(panel.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+      (element) => !element.hasAttribute('disabled') && element.offsetParent !== null,
+    );
+
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+      return;
+    }
+
+    if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   const canSubmit = draft.trim().length > 0 && !error;
 
   return (
@@ -38,18 +85,22 @@ export function WallModal({ title, notes, onClose, onSubmit, onDeleteNote }: Wal
       role="dialog"
       aria-modal="true"
       aria-label={`${title} dialog`}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') {
-          onClose();
-        }
-      }}
     >
       <div className="wall-modal__backdrop" onClick={onClose} aria-hidden="true" />
 
-      <section className="wall-modal__panel">
+      <section
+        ref={panelRef}
+        className="wall-modal__panel"
+        onKeyDown={trapFocus}
+      >
         <header className="wall-modal__header">
           <h2 className="wall-modal__title">{title}</h2>
-          <button className="wall-modal__close" type="button" onClick={onClose} aria-label="Close Freedom Wall">
+          <button
+            className="wall-modal__close"
+            type="button"
+            onClick={onClose}
+            aria-label="Close Freedom Wall"
+          >
             ✕
           </button>
         </header>
@@ -101,11 +152,13 @@ export function WallModal({ title, notes, onClose, onSubmit, onDeleteNote }: Wal
             aria-invalid={error ? 'true' : undefined}
             rows={3}
           />
+
           {error ? (
             <p className="wall-modal__error" role="alert">
               {error}
             </p>
           ) : null}
+
           <div className="wall-modal__composer-footer">
             <span className="wall-modal__count">
               {draft.length}/{maxWallNoteLength}

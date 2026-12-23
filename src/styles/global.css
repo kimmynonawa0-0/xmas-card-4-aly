@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light;
+  --paper: #f5ead7;
+  --paper-deep: #e8d8ba;
+  --ink: #241f18;
+  --ink-soft: #4c4438;
+  --green: #2f7a4b;
+  --green-deep: #205738;
+  --lime: #c9d94f;
+  --orange: #ef8f35;
+  --pink: #e56c96;
+  --yellow: #f2d35e;
+  --shadow: rgba(61, 48, 31, 0.28);
+  --hand-font: 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+  --script-font: 'Caveat', 'Segoe Script', cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--hand-font);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55), transparent 42%),
+    radial-gradient(circle at 78% 82%, rgba(120, 89, 53, 0.14), transparent 48%),
+    linear-gradient(145deg, #f7efdd, #eadfc6);
+  overflow: hidden;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #a35d2e;
+  outline-offset: 3px;
+}
+
+.app-shell {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.app-placeholder {
+  margin: 0;
+  font-size: 24px;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

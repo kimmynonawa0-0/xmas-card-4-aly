@@ -68,6 +68,55 @@ button {
   text-align: center;
 }
 
+.app-toolbar {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+}
+
+.app-toolbar__button {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: rgba(255, 251, 240, 0.88);
+  box-shadow: 3px 4px 0 rgba(36, 31, 24, 0.14);
+  font-family: var(--hand-font);
+  font-size: 0.98rem;
+  color: var(--ink);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.app-toolbar__button:hover {
+  transform: translateY(-1px);
+  box-shadow: 4px 6px 0 rgba(36, 31, 24, 0.16);
+}
+
+.app-toolbar__button--ghost {
+  background: rgba(245, 234, 215, 0.76);
+}
+
+.editable-text[data-editable='true'] {
+  outline: 2px dashed rgba(163, 93, 46, 0.5);
+  outline-offset: 4px;
+  border-radius: 6px;
+  cursor: text;
+  min-width: 24px;
+  min-height: 1em;
+}
+
+.editable-text[data-editable='true']:focus {
+  outline: 3px solid #a35d2e;
+  outline-offset: 4px;
+}
+
+.editable-text[data-multiline='true'] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .app-placeholder {
   margin: 0;
   font-size: 24px;

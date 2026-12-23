@@ -1,10 +1,17 @@
 import { motion } from 'motion/react';
+import type { CardContent } from '../lib/content';
 import { CoverBack } from './CoverBack';
 import { CoverFront } from './CoverFront';
 import { RightPage } from './RightPage';
 import { useCardMotion } from '../hooks/useCardMotion';
 
-export function CardScene() {
+type CardSceneProps = {
+  content: CardContent;
+  editing: boolean;
+  onFieldChange: (field: keyof CardContent, value: string) => void;
+};
+
+export function CardScene({ content, editing, onFieldChange }: CardSceneProps) {
   const {
     open,
     coverRotateY,
@@ -29,7 +36,7 @@ export function CardScene() {
         <div className="card-spine" />
 
         <div className="card-page card-page--right">
-          <RightPage />
+          <RightPage content={content} editing={editing} onFieldChange={onFieldChange} />
         </div>
 
         <motion.div
@@ -50,7 +57,7 @@ export function CardScene() {
           onKeyDown={handleKeyDown}
         >
           <div className="card-cover-face card-cover-face--front">
-            <CoverFront />
+            <CoverFront content={content} editing={editing} onFieldChange={onFieldChange} />
             <motion.div className="card-edge-handle" style={{ opacity: edgeOpacity }} aria-hidden="true">
               <span className="card-edge-handle__icon">↤</span>
             </motion.div>

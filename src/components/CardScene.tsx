@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import type { CardContent } from '../lib/content';
+import type { WallNote } from '../lib/wall';
 import { CoverBack } from './CoverBack';
 import { CoverFront } from './CoverFront';
 import { RightPage } from './RightPage';
@@ -9,9 +10,12 @@ type CardSceneProps = {
   content: CardContent;
   editing: boolean;
   onFieldChange: (field: keyof CardContent, value: string) => void;
+  notes: WallNote[];
+  onAddNote: (text: string) => void;
+  onDeleteNote: (id: string) => void;
 };
 
-export function CardScene({ content, editing, onFieldChange }: CardSceneProps) {
+export function CardScene({ content, editing, onFieldChange, notes, onAddNote, onDeleteNote }: CardSceneProps) {
   const {
     open,
     coverRotateY,
@@ -36,7 +40,14 @@ export function CardScene({ content, editing, onFieldChange }: CardSceneProps) {
         <div className="card-spine" />
 
         <div className="card-page card-page--right">
-          <RightPage content={content} editing={editing} onFieldChange={onFieldChange} />
+          <RightPage
+            content={content}
+            editing={editing}
+            onFieldChange={onFieldChange}
+            notes={notes}
+            onAddNote={onAddNote}
+            onDeleteNote={onDeleteNote}
+          />
         </div>
 
         <motion.div

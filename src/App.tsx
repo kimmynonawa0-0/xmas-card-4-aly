@@ -6,10 +6,12 @@ import {
   saveCardContent,
   type CardContent,
 } from './lib/content';
+import { createWallNote, type WallNote } from './lib/wall';
 
 export default function App() {
   const [content, setContent] = useState<CardContent>(() => loadCardContent());
   const [editing, setEditing] = useState(false);
+  const [notes, setNotes] = useState<WallNote[]>([]);
 
   useEffect(() => {
     saveCardContent(content);
@@ -21,6 +23,15 @@ export default function App() {
     },
     [],
   );
+
+  const handleAddNote = useCallback((text: string) => {
+    const note = createWallNote(text);
+    setNotes((current) => [note, ...current]);
+  }, []);
+
+  const handleDeleteNote = useCallback((id: string) => {
+    setNotes((current) => current.filter((note) => note.id !== id));
+  }, []);
 
   return (
     <main className="app-shell">
@@ -43,7 +54,14 @@ export default function App() {
         ) : null}
       </div>
 
-      <CardScene content={content} editing={editing} onFieldChange={handleFieldChange} />
+      <CardScene
+        content={content}
+        editing={editing}
+        onFieldChange={handleFieldChange}
+        notes={notes}
+        onAddNote={handleAddNote}
+        onDeleteNote={handleDeleteNote}
+      />
       <p className="app-hint">Click the cover or drag the lower-left corner.</p>
     </main>
   );

@@ -1,5 +1,7 @@
 import type { CardContent } from '../lib/content';
+import type { WallNote } from '../lib/wall';
 import { EditableText } from './EditableText';
+import { FreedomWall } from './FreedomWall';
 import { PaperTexture } from './PaperTexture';
 import { RoughBox } from './RoughBox';
 
@@ -7,9 +9,12 @@ type RightPageProps = {
   content: CardContent;
   editing: boolean;
   onFieldChange: (field: keyof CardContent, value: string) => void;
+  notes: WallNote[];
+  onAddNote: (text: string) => void;
+  onDeleteNote: (id: string) => void;
 };
 
-export function RightPage({ content, editing, onFieldChange }: RightPageProps) {
+export function RightPage({ content, editing, onFieldChange, notes, onAddNote, onDeleteNote }: RightPageProps) {
   return (
     <div className="right-page">
       <PaperTexture className="right-page__paper" />
@@ -41,22 +46,16 @@ export function RightPage({ content, editing, onFieldChange }: RightPageProps) {
         />
       </RoughBox>
 
-      <RoughBox className="wall-box" rotate={0.3}>
-        <EditableText
-          className="wall-box__title"
-          value={content.wallTitle}
-          editing={editing}
-          onChange={(value) => onFieldChange('wallTitle', value)}
-          ariaLabel="Freedom Wall title"
-        />
-        <EditableText
-          className="wall-box__hint"
-          value={content.wallHint}
-          editing={editing}
-          onChange={(value) => onFieldChange('wallHint', value)}
-          ariaLabel="Freedom Wall hint"
-        />
-      </RoughBox>
+      <FreedomWall
+        title={content.wallTitle}
+        hint={content.wallHint}
+        editing={editing}
+        onTitleChange={(value) => onFieldChange('wallTitle', value)}
+        onHintChange={(value) => onFieldChange('wallHint', value)}
+        notes={notes}
+        onAddNote={onAddNote}
+        onDeleteNote={onDeleteNote}
+      />
     </div>
   );
 }

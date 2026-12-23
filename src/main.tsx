@@ -6,6 +6,7 @@ import '@fontsource/patrick-hand/400.css';
 import './styles/global.css';
 import './styles/design.css';
 import './styles/card.css';
+import './styles/wall.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

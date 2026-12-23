@@ -38,7 +38,8 @@ The current build uses browser storage only. If you want a shared wall, add a ba
 Never deploy or commit:
 
 - `reference/`
+- `public/reference/`
 - `.env`
 - any local database or exported notes that you do not intend to make public
 
-Only the built assets in `dist/` are intended for publication.
+The local preview and `dist/` build use the private photos in `public/reference/` to match the physical card exactly. Those images are intentionally ignored by Git. If you later want to publish the app, either supply the images through your host’s private storage or replace them with committed artwork that you are allowed to publish.

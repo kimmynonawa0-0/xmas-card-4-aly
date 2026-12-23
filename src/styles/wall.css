@@ -3,18 +3,18 @@
 }
 
 .wall-box__open {
-  margin-top: 4px;
+  margin: 0;
   border: 2px solid var(--ink);
   border-radius: 999px;
-  padding: 8px 16px;
+  padding: 0.6cqh 1.6cqh;
   background: rgba(255, 251, 240, 0.88);
   box-shadow: 3px 4px 0 rgba(36, 31, 24, 0.14);
   font-family: var(--hand-font);
-  font-size: 0.98rem;
+  font-size: 2cqh;
   color: var(--ink);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.8cqh;
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 

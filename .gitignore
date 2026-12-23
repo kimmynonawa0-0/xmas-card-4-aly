@@ -1,5 +1,6 @@
 # Never commit the private reference material.
 /reference/
+/public/reference/
 
 # Local environment and build output.
 .env

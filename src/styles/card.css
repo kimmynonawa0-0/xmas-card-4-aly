@@ -31,6 +31,7 @@
   top: 0;
   height: 100%;
   width: 50%;
+  container-type: size;
 }
 
 .card-page--right {
@@ -66,6 +67,7 @@
   box-shadow:
     0 24px 40px rgba(62, 47, 29, 0.25),
     inset 0 0 26px rgba(126, 100, 66, 0.12);
+  container-type: size;
 }
 
 .card-cover-face--back {
@@ -85,117 +87,140 @@
 .right-page {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: clamp(18px, 4vw, 42px);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
 }
 
 .cover-front {
-  justify-content: space-between;
+  background-image: url('/reference/cover.jpg');
 }
 
-.cover-front__ornaments {
-  width: min(88%, 340px);
+.cover-back {
+  background-image: url('/reference/inside-left.jpg');
+}
+
+.right-page {
+  background-image: url('/reference/inside-right.jpg');
+}
+
+.text-patch {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.text-patch__blur {
+  position: absolute;
+  inset: -6%;
+  backdrop-filter: blur(7px) saturate(0.85);
+  background-color: rgba(143, 138, 129, 0.38);
+  border-radius: 12px;
+  mask-image: radial-gradient(ellipse at center, black 62%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 62%, transparent 100%);
+}
+
+.text-patch__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+}
+
+.cover-front__title-patch {
+  left: 6.25%;
+  top: 69.5%;
+  width: 70.3%;
+  height: 12%;
 }
 
 .cover-front__title {
   margin: 0;
   font-family: var(--script-font);
   font-weight: 700;
-  font-size: clamp(2.8rem, 8vw, 4.6rem);
+  font-size: 11cqh;
   line-height: 1;
   text-align: center;
   color: var(--ink);
   transform: rotate(-1deg);
 }
 
-.cover-front__subtle-note {
-  font-family: var(--hand-font);
-  font-size: clamp(0.9rem, 2vw, 1.15rem);
-  color: var(--ink-soft);
-  margin-top: -6px;
-}
-
-.cover-back {
-  justify-content: flex-start;
-  gap: clamp(10px, 2vw, 20px);
-}
-
-.cover-back__garland {
-  width: min(94%, 320px);
-}
-
-.cover-back__tree {
-  width: min(78%, 300px);
-  margin-top: auto;
-  margin-bottom: auto;
-}
-
-.right-page {
-  justify-content: flex-start;
-  gap: clamp(12px, 2.4vw, 22px);
-}
-
-.right-page__header {
-  width: 100%;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+.right-page__title-patch {
+  left: 57%;
+  top: 12.5%;
+  width: 20%;
+  height: 4.5%;
 }
 
 .right-page__title {
   margin: 0;
   font-family: var(--script-font);
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: 3.4cqh;
   line-height: 1;
+  color: var(--ink);
+}
+
+.right-page__date-patch {
+  left: 54%;
+  top: 16.8%;
+  width: 27%;
+  height: 3.2%;
 }
 
 .right-page__date {
+  margin: 0;
   font-family: var(--hand-font);
-  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  font-size: 2.1cqh;
+  line-height: 1;
   color: var(--ink-soft);
 }
 
-.letter-box {
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 0;
-  padding: clamp(14px, 3vw, 24px);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.right-page__letter-patch {
+  left: 44%;
+  top: 22.5%;
+  width: 44%;
+  height: 18.5%;
 }
 
 .letter-box__text {
   margin: 0;
+  width: 100%;
+  height: 100%;
   font-family: var(--hand-font);
-  font-size: clamp(1rem, 2.2vw, 1.28rem);
-  line-height: 1.58;
+  font-size: 1.45cqh;
+  line-height: 1.35;
+  text-align: left;
   color: var(--ink);
   white-space: pre-wrap;
   overflow: auto;
 }
 
-.wall-box {
-  width: 100%;
-  padding: clamp(12px, 2.6vw, 20px);
-  display: grid;
-  gap: 8px;
+.right-page__wall-title-patch {
+  left: 48%;
+  top: 44.8%;
+  width: 37%;
+  height: 4.2%;
 }
 
 .wall-box__title {
   margin: 0;
   font-family: var(--script-font);
-  font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+  font-size: 3.4cqh;
+  line-height: 1;
+  color: var(--ink);
 }
 
-.wall-box__hint {
-  margin: 0;
-  font-family: var(--hand-font);
-  font-size: clamp(0.92rem, 2vw, 1.08rem);
-  color: var(--ink-soft);
+.right-page__wall-action {
+  position: absolute;
+  left: 48%;
+  top: 50.5%;
+  width: 37%;
+  height: 5%;
+  display: grid;
+  place-items: center;
+  z-index: 3;
 }
 
 .card-edge-handle {
@@ -213,6 +238,13 @@
     3px 4px 0 rgba(36, 31, 24, 0.16),
     inset 0 0 12px rgba(126, 100, 66, 0.12);
   pointer-events: none;
+  opacity: 0.42;
+  transition: opacity 180ms ease;
+}
+
+.card-cover:hover .card-edge-handle,
+.card-cover:focus-visible .card-edge-handle {
+  opacity: 1;
 }
 
 .card-edge-handle__icon {

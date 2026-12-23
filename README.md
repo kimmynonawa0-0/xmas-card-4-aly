@@ -38,7 +38,9 @@ npm run typecheck   # Run TypeScript without emitting files
 
 ## Private reference material
 
-The `reference/` folder is private and is excluded by `.gitignore`. Never commit it, publish it, or copy its raw files into `src/` or `dist/`.
+The `reference/` folder is private and is excluded by `.gitignore`. Never commit it, publish it, or copy its raw files into `src/`.
+
+For the local preview, the app copies the three reference photos into `public/reference/`. That folder is also excluded by `.gitignore`, so the exact card design is visible locally and in `dist/`, but the images are never committed.
 
 The real `.env` file is also ignored. Only `.env.example` is committed. `REFERENCE_DIR=reference` is a local-only convenience for future tooling; the app itself does not read or bundle the reference assets.
 

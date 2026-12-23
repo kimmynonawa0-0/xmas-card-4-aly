@@ -74,7 +74,10 @@ export function useCardMotion(): CardMotion {
     moved.current = false;
     startX.current = event.clientX;
     startProgress.current = progress.get();
-    event.currentTarget.setPointerCapture(event.pointerId);
+
+    if (typeof event.currentTarget.setPointerCapture === 'function') {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
   }, [progress]);
 
   const handlePointerMove = useCallback(
@@ -97,7 +100,11 @@ export function useCardMotion(): CardMotion {
       if (!dragging.current) return;
 
       dragging.current = false;
-      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+
+      if (
+        typeof event.currentTarget.hasPointerCapture === 'function' &&
+        event.currentTarget.hasPointerCapture(event.pointerId)
+      ) {
         event.currentTarget.releasePointerCapture(event.pointerId);
       }
 

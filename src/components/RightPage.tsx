@@ -1,5 +1,5 @@
 import type { CardContent } from '../lib/content';
-import type { WallNote } from '../lib/wall';
+import type { AddWallNoteResult, WallNote } from '../lib/wall';
 import { EditableText } from './EditableText';
 import { FreedomWall } from './FreedomWall';
 import { PaperTexture } from './PaperTexture';
@@ -10,7 +10,7 @@ type RightPageProps = {
   editing: boolean;
   onFieldChange: (field: keyof CardContent, value: string) => void;
   notes: WallNote[];
-  onAddNote: (text: string) => void;
+  onAddNote: (text: string) => AddWallNoteResult;
   onDeleteNote: (id: string) => void;
 };
 

@@ -102,6 +102,29 @@
   gap: 10px;
 }
 
+.wall-modal__composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wall-modal__count {
+  font-size: 0.82rem;
+  color: rgba(36, 31, 24, 0.62);
+}
+
+.wall-modal__error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 2px solid #b3422f;
+  border-radius: 12px;
+  background: rgba(255, 229, 224, 0.72);
+  color: #8d2f22;
+  font-family: var(--hand-font);
+  font-size: 0.96rem;
+}
+
 .wall-modal__input {
   width: 100%;
   resize: vertical;

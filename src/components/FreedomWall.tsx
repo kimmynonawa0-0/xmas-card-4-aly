@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { WallNote } from '../lib/wall';
+import type { AddWallNoteResult, WallNote } from '../lib/wall';
 import { EditableText } from './EditableText';
 import { RoughBox } from './RoughBox';
 import { WallModal } from './WallModal';
@@ -11,7 +11,7 @@ type FreedomWallProps = {
   onTitleChange: (value: string) => void;
   onHintChange: (value: string) => void;
   notes: WallNote[];
-  onAddNote: (text: string) => void;
+  onAddNote: (text: string) => AddWallNoteResult;
   onDeleteNote: (id: string) => void;
 };
 

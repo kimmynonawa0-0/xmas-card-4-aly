@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import type { CardContent } from '../lib/content';
-import type { WallNote } from '../lib/wall';
+import type { AddWallNoteResult, WallNote } from '../lib/wall';
 import { CoverBack } from './CoverBack';
 import { CoverFront } from './CoverFront';
 import { RightPage } from './RightPage';
@@ -11,7 +11,7 @@ type CardSceneProps = {
   editing: boolean;
   onFieldChange: (field: keyof CardContent, value: string) => void;
   notes: WallNote[];
-  onAddNote: (text: string) => void;
+  onAddNote: (text: string) => AddWallNoteResult;
   onDeleteNote: (id: string) => void;
 };
 

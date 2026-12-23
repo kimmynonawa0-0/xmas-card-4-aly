@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import type { WallNote } from '../lib/wall';
+import { maxWallNoteLength, type AddWallNoteResult, type WallNote } from '../lib/wall';
 import { NoteCard } from './NoteCard';
 
 type WallModalProps = {
   title: string;
   notes: WallNote[];
   onClose: () => void;
-  onSubmit: (text: string) => void;
+  onSubmit: (text: string) => AddWallNoteResult;
   onDeleteNote: (id: string) => void;
 };
 
 export function WallModal({ title, notes, onClose, onSubmit, onDeleteNote }: WallModalProps) {
   const [draft, setDraft] = useState('');
+  const [error, setError] = useState<string | null>(null);
   const composerRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
@@ -29,7 +30,7 @@ export function WallModal({ title, notes, onClose, onSubmit, onDeleteNote }: Wal
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
-  const canSubmit = draft.trim().length > 0;
+  const canSubmit = draft.trim().length > 0 && !error;
 
   return (
     <div
@@ -73,7 +74,15 @@ export function WallModal({ title, notes, onClose, onSubmit, onDeleteNote }: Wal
           onSubmit={(event) => {
             event.preventDefault();
             if (!canSubmit) return;
-            onSubmit(draft);
+
+            const result = onSubmit(draft);
+
+            if (result) {
+              setError(result);
+              return;
+            }
+
+            setError(null);
             setDraft('');
           }}
         >
@@ -81,14 +90,30 @@ export function WallModal({ title, notes, onClose, onSubmit, onDeleteNote }: Wal
             ref={composerRef}
             className="wall-modal__input"
             value={draft}
-            onChange={(event) => setDraft(event.target.value)}
+            onChange={(event) => {
+              setDraft(event.target.value);
+              if (error) {
+                setError(null);
+              }
+            }}
             placeholder="Write something for the wall…"
             aria-label="New Freedom Wall note"
+            aria-invalid={error ? 'true' : undefined}
             rows={3}
           />
-          <button className="wall-modal__submit" type="submit" disabled={!canSubmit}>
-            Pin it
-          </button>
+          {error ? (
+            <p className="wall-modal__error" role="alert">
+              {error}
+            </p>
+          ) : null}
+          <div className="wall-modal__composer-footer">
+            <span className="wall-modal__count">
+              {draft.length}/{maxWallNoteLength}
+            </span>
+            <button className="wall-modal__submit" type="submit" disabled={!canSubmit}>
+              Pin it
+            </button>
+          </div>
         </form>
       </section>
     </div>

@@ -56,7 +56,30 @@ button {
   min-height: 100%;
   display: grid;
   place-items: center;
+  gap: 18px;
   padding: 24px;
+}
+
+.app-open-toggle {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 10px 22px;
+  background: rgba(255, 251, 240, 0.82);
+  box-shadow: 3px 4px 0 rgba(36, 31, 24, 0.14);
+  font-family: var(--hand-font);
+  font-size: 1rem;
+  color: var(--ink);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.app-open-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 4px 6px 0 rgba(36, 31, 24, 0.16);
+}
+
+.app-open-toggle:active {
+  transform: translateY(1px);
+  box-shadow: 2px 2px 0 rgba(36, 31, 24, 0.14);
 }
 
 .app-placeholder {

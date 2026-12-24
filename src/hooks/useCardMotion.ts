@@ -14,9 +14,11 @@ type CardMotion = {
   open: boolean;
   coverRotateY: MotionValue<number>;
   coverBend: MotionValue<number>;
+  coverSkewY: MotionValue<number>;
   spreadX: MotionValue<string>;
   spreadScale: MotionValue<number>;
   spreadTilt: MotionValue<number>;
+  spreadSettleY: MotionValue<number>;
   shadowOpacity: MotionValue<number>;
   edgeOpacity: MotionValue<number>;
   toggleOpen: () => void;
@@ -38,9 +40,11 @@ export function useCardMotion(): CardMotion {
 
   const coverRotateY = useTransform(progress, [0, 1], [0, -180]);
   const coverBend = useTransform(progress, [0, 0.5, 1], [0, -1.3, 0]);
+  const coverSkewY = useTransform(progress, [0, 0.5, 1], [0, -1.4, 0]);
   const spreadX = useTransform(progress, [0, 1], ['-25%', '0%']);
   const spreadScale = useTransform(progress, [0, 1], [1, 0.88]);
   const spreadTilt = useTransform(progress, [0, 1], [0, -0.5]);
+  const spreadSettleY = useTransform(progress, [0, 0.85, 1], [0, 0, 4]);
   const shadowOpacity = useTransform(progress, [0, 1], [0.24, 0.14]);
   const edgeOpacity = useTransform(progress, [0, 0.28, 1], [1, 0.72, 0]);
 
@@ -143,9 +147,11 @@ export function useCardMotion(): CardMotion {
     open,
     coverRotateY,
     coverBend,
+    coverSkewY,
     spreadX,
     spreadScale,
     spreadTilt,
+    spreadSettleY,
     shadowOpacity,
     edgeOpacity,
     toggleOpen,

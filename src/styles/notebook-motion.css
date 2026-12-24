@@ -1,0 +1,49 @@
+.page-curl {
+  position: absolute;
+  left: -4px;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(2px 3px 0 rgba(36, 31, 24, 0.08));
+}
+
+.page-stack {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  bottom: 12%;
+  width: 34px;
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  align-items: stretch;
+}
+
+.page-stack__strip {
+  height: 100%;
+  min-width: 3px;
+  border-radius: 3px;
+  background:
+    linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.7),
+      rgba(232, 216, 186, 0.85)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 12px,
+      rgba(36, 31, 24, 0.08) 12px,
+      rgba(36, 31, 24, 0.08) 13px,
+      transparent 13px,
+      transparent 26px
+    );
+  box-shadow: 1px 2px 0 rgba(36, 31, 24, 0.08);
+  transform-origin: left center;
+  will-change: transform, opacity;
+}

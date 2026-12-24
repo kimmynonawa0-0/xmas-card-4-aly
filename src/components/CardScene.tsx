@@ -3,6 +3,8 @@ import type { CardContent } from '../lib/content';
 import type { AddWallNoteResult, WallNote } from '../lib/wall';
 import { CoverBack } from './CoverBack';
 import { CoverFront } from './CoverFront';
+import { PageCurl } from './PageCurl';
+import { PageStack } from './PageStack';
 import { RightPage } from './RightPage';
 import { useCardMotion } from '../hooks/useCardMotion';
 
@@ -17,12 +19,15 @@ type CardSceneProps = {
 
 export function CardScene({ content, editing, onFieldChange, notes, onAddNote, onDeleteNote }: CardSceneProps) {
   const {
+    progress,
     open,
     coverRotateY,
     coverBend,
+    coverSkewY,
     spreadX,
     spreadScale,
     spreadTilt,
+    spreadSettleY,
     shadowOpacity,
     edgeOpacity,
     handlePointerDown,
@@ -43,6 +48,7 @@ export function CardScene({ content, editing, onFieldChange, notes, onAddNote, o
         data-state={state}
         style={{
           x: spreadX,
+          y: spreadSettleY,
           scale: spreadScale,
           rotateX: spreadTilt,
           willChange: 'transform',
@@ -55,6 +61,7 @@ export function CardScene({ content, editing, onFieldChange, notes, onAddNote, o
           style={{ opacity: shadowOpacity }}
         />
         <div className="card-spine" />
+        <PageStack progress={progress} />
 
         <div className="card-page card-page--right">
           <RightPage
@@ -77,6 +84,7 @@ export function CardScene({ content, editing, onFieldChange, notes, onAddNote, o
           style={{
             rotateY: coverRotateY,
             rotateZ: coverBend,
+            skewY: coverSkewY,
             transformOrigin: 'left center',
             willChange: 'transform',
           }}
@@ -87,6 +95,7 @@ export function CardScene({ content, editing, onFieldChange, notes, onAddNote, o
         >
           <div className="card-cover-face card-cover-face--front">
             <CoverFront content={content} editing={editing} onFieldChange={onFieldChange} />
+            <PageCurl progress={progress} />
             <motion.div className="card-edge-handle" style={{ opacity: edgeOpacity }} aria-hidden="true">
               <span className="card-edge-handle__icon">↤</span>
             </motion.div>

@@ -10,6 +10,7 @@ import './styles/wall.css';
 import './styles/desk.css';
 import './styles/sketch.css';
 import './styles/notebook.css';
+import './styles/notebook-motion.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

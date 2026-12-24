@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
 import type { CardContent } from '../lib/content';
-import type { AddWallNoteResult, WallNote } from '../lib/wall';
 import { CoverBack } from './CoverBack';
 import { CoverFront } from './CoverFront';
 import { PageCurl } from './PageCurl';
@@ -12,12 +11,9 @@ type CardSceneProps = {
   content: CardContent;
   editing: boolean;
   onFieldChange: (field: keyof CardContent, value: string) => void;
-  notes: WallNote[];
-  onAddNote: (text: string) => AddWallNoteResult;
-  onDeleteNote: (id: string) => void;
 };
 
-export function CardScene({ content, editing, onFieldChange, notes, onAddNote, onDeleteNote }: CardSceneProps) {
+export function CardScene({ content, editing, onFieldChange }: CardSceneProps) {
   const {
     progress,
     open,
@@ -68,9 +64,6 @@ export function CardScene({ content, editing, onFieldChange, notes, onAddNote, o
             content={content}
             editing={editing}
             onFieldChange={onFieldChange}
-            notes={notes}
-            onAddNote={onAddNote}
-            onDeleteNote={onDeleteNote}
           />
         </div>
 

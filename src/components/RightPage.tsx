@@ -1,7 +1,5 @@
 import type { CardContent } from '../lib/content';
-import type { AddWallNoteResult, WallNote } from '../lib/wall';
 import { EditableText } from './EditableText';
-import { FreedomWall } from './FreedomWall';
 import { NotebookDoodles } from './NotebookDoodles';
 import { NotebookPaper } from './NotebookPaper';
 
@@ -9,12 +7,9 @@ type RightPageProps = {
   content: CardContent;
   editing: boolean;
   onFieldChange: (field: keyof CardContent, value: string) => void;
-  notes: WallNote[];
-  onAddNote: (text: string) => AddWallNoteResult;
-  onDeleteNote: (id: string) => void;
 };
 
-export function RightPage({ content, editing, onFieldChange, notes, onAddNote, onDeleteNote }: RightPageProps) {
+export function RightPage({ content, editing, onFieldChange }: RightPageProps) {
   return (
     <div className="right-page">
       <NotebookPaper variant="right" />
@@ -54,27 +49,6 @@ export function RightPage({ content, editing, onFieldChange, notes, onAddNote, o
             ariaLabel="Christmas letter"
           />
         </div>
-      </div>
-
-      <div className="text-slot right-page__wall-title-slot">
-        <div className="text-slot__content wall-box__title-wrap">
-          <EditableText
-            className="wall-box__title"
-            value={content.wallTitle}
-            editing={editing}
-            onChange={(value) => onFieldChange('wallTitle', value)}
-            ariaLabel="Freedom Wall title"
-          />
-        </div>
-      </div>
-
-      <div className="right-page__wall-action">
-        <FreedomWall
-          title={content.wallTitle}
-          notes={notes}
-          onAddNote={onAddNote}
-          onDeleteNote={onDeleteNote}
-        />
       </div>
 
       <NotebookDoodles variant="right" />

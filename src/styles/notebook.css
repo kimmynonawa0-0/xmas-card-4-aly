@@ -275,7 +275,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(96%, 430px);
+  width: min(70%, 320px);
   transform: translate(-50%, -50%);
   z-index: 3;
   pointer-events: none;

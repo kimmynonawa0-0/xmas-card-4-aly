@@ -8,24 +8,10 @@ import {
   saveCardContent,
   type CardContent,
 } from './lib/content';
-import {
-  canAddWallNote,
-  createWallNote,
-  loadWallNotes,
-  saveWallNotes,
-  validateWallNote,
-  type AddWallNoteResult,
-  type WallNote,
-} from './lib/wall';
 
 export default function App() {
   const [content, setContent] = useState<CardContent>(() => loadCardContent());
   const [editing, setEditing] = useState(false);
-  const [notes, setNotes] = useState<WallNote[]>(() => loadWallNotes());
-
-  useEffect(() => {
-    saveWallNotes(notes);
-  }, [notes]);
 
   useEffect(() => {
     saveCardContent(content);
@@ -37,26 +23,6 @@ export default function App() {
     },
     [],
   );
-
-  const handleAddNote = useCallback((text: string): AddWallNoteResult => {
-    const validationError = validateWallNote(text, notes);
-
-    if (validationError) {
-      return validationError;
-    }
-
-    if (!canAddWallNote(notes)) {
-      return 'Easy there — you can pin a few more in a minute.';
-    }
-
-    const note = createWallNote(text);
-    setNotes((current) => [note, ...current]);
-    return null;
-  }, [notes]);
-
-  const handleDeleteNote = useCallback((id: string) => {
-    setNotes((current) => current.filter((note) => note.id !== id));
-  }, []);
 
   return (
     <main className="app-shell">
@@ -81,9 +47,6 @@ export default function App() {
         content={content}
         editing={editing}
         onFieldChange={handleFieldChange}
-        notes={notes}
-        onAddNote={handleAddNote}
-        onDeleteNote={handleDeleteNote}
       />
       <p className="app-hint">Click the cover or drag the lower-left corner.</p>
     </main>

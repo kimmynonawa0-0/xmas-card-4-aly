@@ -11,7 +11,7 @@ describe('App', () => {
   it('renders the closed Christmas notebook', () => {
     render(<App />);
 
-    expect(screen.getByText('Merry Christmas')).toBeInTheDocument();
+    expect(screen.getByText('Merry Christmas, Aly')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open the Christmas notebook' })).toHaveAttribute(
       'aria-expanded',
       'false',
@@ -29,6 +29,9 @@ describe('App', () => {
       'aria-expanded',
       'true',
     );
+    expect(screen.getByText('12-25-2026')).toBeInTheDocument();
+    expect(screen.getByText(/mery christmas alyyyyyy/i)).toBeInTheDocument();
+    expect(screen.getByText(/-miko/i)).toBeInTheDocument();
   });
 
   it('does not show an inline Freedom Wall button on the letter page', () => {

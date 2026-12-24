@@ -9,15 +9,15 @@ export type CardContent = {
   wallTitle: string;
 };
 
-export const contentStorageKey = 'xmas-notebook-card-content-v1';
+export const contentStorageKey = 'xmas-notebook-card-content-v2';
 
 export const defaultCardContent: CardContent = {
-  coverTitle: 'Merry Christmas',
+  coverTitle: 'Merry Christmas, Aly',
   coverSubtitle: 'A little notebook for you',
   insideTitle: 'KIMCHI',
-  insideDate: '12-25-2025',
+  insideDate: '12-25-2026',
   letter:
-    "They say Christmas is the season of giving; that’s why I made this cute card for you. I know Christmas isn’t the same as before — did the essence of Christmas change, or did we? Whatever you’re going through this season, just know that you are being seen, appreciated, and admired. May your wishes come true.",
+    "mery christmas alyyyyyy, i just wanna say im very grateful kz nakilala kita; i hope all ur wishes may come true— kz ako, dumating kana ehehe. I know Christmas isn’t the same as before — did the essence of Christmas change, or did we? Whatever you’re going athrough this season, just know that you are being seen, appreciated, and admired.\n\n-miko",
   wallTitle: 'FREEDOM WALL',
 };
 

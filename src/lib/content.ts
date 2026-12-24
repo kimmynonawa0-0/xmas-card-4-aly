@@ -7,7 +7,6 @@ export type CardContent = {
   insideDate: string;
   letter: string;
   wallTitle: string;
-  wallHint: string;
 };
 
 export const contentStorageKey = 'xmas-notebook-card-content-v1';
@@ -20,7 +19,6 @@ export const defaultCardContent: CardContent = {
   letter:
     "They say Christmas is the season of giving; that’s why I made this cute card for you. I know Christmas isn’t the same as before — did the essence of Christmas change, or did we? Whatever you’re going through this season, just know that you are being seen, appreciated, and admired. May your wishes come true.",
   wallTitle: 'FREEDOM WALL',
-  wallHint: 'Press the little tab to open the wall.',
 };
 
 export function loadCardContent(): CardContent {

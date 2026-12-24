@@ -271,6 +271,18 @@
   transform: rotate(3deg);
 }
 
+.right-page__wall-turn {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  z-index: 4;
+}
+
+.right-page__wall-turn .sketch-button {
+  font-size: 1.5cqh;
+  padding: 0.9cqh 1.8cqh;
+}
+
 .cover-back__tree {
   position: absolute;
   left: 50%;
@@ -356,54 +368,4 @@
   color: var(--ink);
   white-space: pre-wrap;
   overflow: auto;
-}
-
-.right-page__wall-title-slot {
-  left: 10%;
-  top: 66%;
-  width: 80%;
-  height: 7%;
-}
-
-.wall-box__title-wrap {
-  position: relative;
-  width: 100%;
-  padding: 1cqh 1.4cqh;
-  background: rgba(255, 251, 240, 0.88);
-  border: 2px solid var(--ink);
-  border-radius: 18px 15px 20px 16px;
-  box-shadow: 3px 5px 0 rgba(36, 31, 24, 0.1);
-}
-
-.wall-box__title-wrap::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  width: 110px;
-  height: 22px;
-  transform: translateX(-50%) rotate(-2deg);
-  background: rgba(242, 211, 94, 0.34);
-  border-left: 1px dashed rgba(36, 31, 24, 0.16);
-  border-right: 1px dashed rgba(36, 31, 24, 0.16);
-  pointer-events: none;
-}
-
-.wall-box__title {
-  margin: 0;
-  font-family: var(--script-font);
-  font-size: 4cqh;
-  line-height: 1;
-  color: var(--ink);
-}
-
-.right-page__wall-action {
-  position: absolute;
-  left: 10%;
-  top: 75%;
-  width: 80%;
-  height: 8%;
-  display: grid;
-  place-items: center;
-  z-index: 3;
 }

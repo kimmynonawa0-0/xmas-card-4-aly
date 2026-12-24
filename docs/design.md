@@ -11,6 +11,15 @@ The notebook itself is now a hand-drawn sketchbook rather than a photo-backed ca
 - The inside-right page uses ruled paper, a hand-drawn letter panel, a taped Freedom Wall label, and a page tab.
 - Each page has its own stitched edge and subtle paper grain.
 
+## Freedom Wall
+
+- The Freedom Wall is its own notebook page.
+- The letter page has a hand-drawn “Freedom Wall →” tab.
+- Turning that page reveals a one-way vertical feed.
+- Each message shows the writer’s name, date, message, and a small colored initial.
+- The feed uses a single column, similar to a public channel, rather than a two-sided chat.
+- A composer at the bottom lets visitors add their name and message.
+
 ## Design direction
 
 - Warm desk background with a soft paper/board texture.

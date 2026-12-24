@@ -197,32 +197,6 @@
   overflow: auto;
 }
 
-.right-page__wall-title-slot {
-  left: 49.79%;
-  top: 45.31%;
-  width: 35.31%;
-  height: 3.44%;
-}
-
-.wall-box__title {
-  margin: 0;
-  font-family: var(--script-font);
-  font-size: 3.4cqh;
-  line-height: 1;
-  color: var(--ink);
-}
-
-.right-page__wall-action {
-  position: absolute;
-  left: 49.79%;
-  top: 52%;
-  width: 35.31%;
-  height: 5%;
-  display: grid;
-  place-items: center;
-  z-index: 3;
-}
-
 .card-edge-handle {
   position: absolute;
   left: -7px;

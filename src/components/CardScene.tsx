@@ -1,19 +1,32 @@
 import { motion } from 'motion/react';
 import type { CardContent } from '../lib/content';
+import type { AddWallNoteResult, WallNote } from '../lib/wall';
 import { CoverBack } from './CoverBack';
 import { CoverFront } from './CoverFront';
+import { FreedomWallPage } from './FreedomWallPage';
 import { PageCurl } from './PageCurl';
 import { PageStack } from './PageStack';
+import { PageTurnBackFace } from './PageTurnBackFace';
+import { PageTurnLeaf } from './PageTurnLeaf';
 import { RightPage } from './RightPage';
 import { useCardMotion } from '../hooks/useCardMotion';
+import { usePageTurn } from '../hooks/usePageTurn';
 
 type CardSceneProps = {
   content: CardContent;
   editing: boolean;
   onFieldChange: (field: keyof CardContent, value: string) => void;
+  notes: WallNote[];
+  onAddNote: (name: string, text: string) => Promise<AddWallNoteResult>;
 };
 
-export function CardScene({ content, editing, onFieldChange }: CardSceneProps) {
+export function CardScene({
+  content,
+  editing,
+  onFieldChange,
+  notes,
+  onAddNote,
+}: CardSceneProps) {
   const {
     progress,
     open,
@@ -31,6 +44,8 @@ export function CardScene({ content, editing, onFieldChange }: CardSceneProps) {
     handlePointerUp,
     handleKeyDown,
   } = useCardMotion();
+
+  const pageTurn = usePageTurn();
 
   const state = open ? 'open' : 'closed';
 
@@ -60,10 +75,33 @@ export function CardScene({ content, editing, onFieldChange }: CardSceneProps) {
         <PageStack progress={progress} />
 
         <div className="card-page card-page--right">
-          <RightPage
-            content={content}
-            editing={editing}
-            onFieldChange={onFieldChange}
+          <div
+            className="card-page__wall-layer"
+            aria-hidden={!pageTurn.turned}
+            inert={!pageTurn.turned}
+          >
+            <FreedomWallPage
+              title={content.wallTitle}
+              notes={notes}
+              onAddNote={onAddNote}
+              onTurnBack={() => pageTurn.turnTo(false)}
+            />
+          </div>
+
+          <PageTurnLeaf
+            turned={pageTurn.turned}
+            front={
+              <RightPage
+                content={content}
+                editing={editing}
+                onFieldChange={onFieldChange}
+                onTurnToWall={() => pageTurn.turnTo(true)}
+              />
+            }
+            back={<PageTurnBackFace onTurnBack={() => pageTurn.turnTo(false)} />}
+            rotateY={pageTurn.rotateY}
+            bend={pageTurn.bend}
+            shadowOpacity={pageTurn.shadowOpacity}
           />
         </div>
 

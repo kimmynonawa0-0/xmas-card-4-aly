@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CardScene } from './components/CardScene';
 import { DeskScene } from './components/DeskScene';
+import { MusicToggle } from './components/MusicToggle';
 import { SketchButton } from './components/SketchButton';
 import {
   defaultCardContent,
@@ -8,20 +9,118 @@ import {
   saveCardContent,
   type CardContent,
 } from './lib/content';
+import {
+  canAddWallNote,
+  createWallNote,
+  loadWallNotes,
+  saveWallNotes,
+  validateWallNote,
+  type AddWallNoteResult,
+  type WallNote,
+} from './lib/wall';
+import {
+  isSupabaseConfigured,
+  loadSharedWallNotes,
+  saveSharedWallNote,
+} from './lib/wallClient';
 
 export default function App() {
   const [content, setContent] = useState<CardContent>(() => loadCardContent());
   const [editing, setEditing] = useState(false);
+  const [notes, setNotes] = useState<WallNote[]>([]);
 
   useEffect(() => {
     saveCardContent(content);
   }, [content]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadNotes() {
+      if (isSupabaseConfigured) {
+        try {
+          const shared = await loadSharedWallNotes();
+
+          if (!cancelled) {
+            setNotes(shared);
+          }
+
+          return;
+        } catch {
+          // Fall back to local notes if Supabase is unavailable.
+        }
+      }
+
+      if (!cancelled) {
+        setNotes(loadWallNotes());
+      }
+    }
+
+    loadNotes();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) {
+      saveWallNotes(notes);
+    }
+  }, [notes]);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) {
+      return;
+    }
+
+    const interval = window.setInterval(async () => {
+      try {
+        const shared = await loadSharedWallNotes();
+        setNotes(shared);
+      } catch {
+        // Ignore polling failures.
+      }
+    }, 20_000);
+
+    return () => window.clearInterval(interval);
+  }, []);
 
   const handleFieldChange = useCallback(
     (field: keyof CardContent, value: string) => {
       setContent((current) => ({ ...current, [field]: value }));
     },
     [],
+  );
+
+  const handleAddNote = useCallback(
+    async (name: string, text: string): Promise<AddWallNoteResult> => {
+      const validationError = validateWallNote(name, text, notes);
+
+      if (validationError) {
+        return validationError;
+      }
+
+      if (!canAddWallNote(notes)) {
+        return 'Easy there — you can post a few more in a minute.';
+      }
+
+      const note = createWallNote(name, text);
+
+      if (isSupabaseConfigured) {
+        try {
+          const sharedNote = await saveSharedWallNote(note);
+          setNotes((current) => [...current, sharedNote]);
+          return null;
+        } catch {
+          return 'The shared wall is unavailable right now.';
+        }
+      }
+
+      setNotes((current) => [...current, note]);
+      return null;
+    },
+    [notes],
   );
 
   return (
@@ -41,14 +140,17 @@ export default function App() {
             ↺ Reset
           </SketchButton>
         ) : null}
+        <MusicToggle />
       </div>
 
       <CardScene
         content={content}
         editing={editing}
         onFieldChange={handleFieldChange}
+        notes={notes}
+        onAddNote={handleAddNote}
       />
-      <p className="app-hint">Click the cover or drag the lower-left corner.</p>
+      <p className="app-hint">Open the notebook, then turn the letter page to the Freedom Wall.</p>
     </main>
   );
 }

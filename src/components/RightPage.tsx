@@ -2,14 +2,16 @@ import type { CardContent } from '../lib/content';
 import { EditableText } from './EditableText';
 import { NotebookDoodles } from './NotebookDoodles';
 import { NotebookPaper } from './NotebookPaper';
+import { SketchButton } from './SketchButton';
 
 type RightPageProps = {
   content: CardContent;
   editing: boolean;
   onFieldChange: (field: keyof CardContent, value: string) => void;
+  onTurnToWall: () => void;
 };
 
-export function RightPage({ content, editing, onFieldChange }: RightPageProps) {
+export function RightPage({ content, editing, onFieldChange, onTurnToWall }: RightPageProps) {
   return (
     <div className="right-page">
       <NotebookPaper variant="right" />
@@ -49,6 +51,13 @@ export function RightPage({ content, editing, onFieldChange }: RightPageProps) {
             ariaLabel="Christmas letter"
           />
         </div>
+      </div>
+
+      <div className="right-page__wall-turn">
+        <SketchButton onClick={onTurnToWall}>
+          Freedom Wall
+          <span aria-hidden="true">→</span>
+        </SketchButton>
       </div>
 
       <NotebookDoodles variant="right" />

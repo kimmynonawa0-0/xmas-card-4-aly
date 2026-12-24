@@ -6,11 +6,13 @@ import '@fontsource/patrick-hand/400.css';
 import './styles/global.css';
 import './styles/design.css';
 import './styles/card.css';
-import './styles/wall.css';
 import './styles/desk.css';
 import './styles/sketch.css';
 import './styles/notebook.css';
 import './styles/notebook-motion.css';
+import './styles/page-turn.css';
+import './styles/freedom-wall.css';
+import './styles/music.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

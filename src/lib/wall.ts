@@ -2,6 +2,7 @@ import { loadJSON, saveJSON } from './storage';
 
 export type WallNote = {
   id: string;
+  name: string;
   text: string;
   createdAt: string;
   color: string;
@@ -11,6 +12,7 @@ export type AddWallNoteResult = string | null;
 
 export const wallStorageKey = 'xmas-notebook-wall-notes-v1';
 export const maxWallNoteLength = 280;
+export const maxWallAuthorLength = 40;
 export const wallNoteRateLimitMs = 60_000;
 export const wallNoteRateLimitCount = 3;
 
@@ -31,7 +33,7 @@ export function pickNoteColor(): string {
   return color;
 }
 
-export function createWallNote(text: string): WallNote {
+export function createWallNote(name: string, text: string): WallNote {
   const id =
     typeof crypto !== 'undefined' && 'randomUUID' in crypto
       ? crypto.randomUUID()
@@ -39,6 +41,7 @@ export function createWallNote(text: string): WallNote {
 
   return {
     id,
+    name: name.trim(),
     text: text.trim(),
     createdAt: new Date().toISOString(),
     color: pickNoteColor(),
@@ -48,16 +51,34 @@ export function createWallNote(text: string): WallNote {
 export function loadWallNotes(): WallNote[] {
   const notes = loadJSON<WallNote[]>(wallStorageKey, []);
   return notes
-    .filter((note) => typeof note?.id === 'string' && typeof note?.text === 'string')
-    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+    .filter(
+      (note) =>
+        typeof note?.id === 'string' &&
+        typeof note?.name === 'string' &&
+        typeof note?.text === 'string',
+    )
+    .sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
 }
 
 export function saveWallNotes(notes: WallNote[]): void {
   saveJSON(wallStorageKey, notes);
 }
 
-export function validateWallNote(text: string, existingNotes: WallNote[]): AddWallNoteResult {
+export function validateWallNote(
+  name: string,
+  text: string,
+  existingNotes: WallNote[],
+): AddWallNoteResult {
+  const author = name.trim().replace(/[\u200b-\u200f\uFEFF]/g, '');
   const value = text.trim().replace(/[\u200b-\u200f\uFEFF]/g, '');
+
+  if (!author) {
+    return 'Please add your name.';
+  }
+
+  if (author.length > maxWallAuthorLength) {
+    return `Keep your name to ${maxWallAuthorLength} characters.`;
+  }
 
   if (!value) {
     return 'Write something first.';
@@ -68,11 +89,13 @@ export function validateWallNote(text: string, existingNotes: WallNote[]): AddWa
   }
 
   const duplicate = existingNotes.some(
-    (note) => note.text.trim().toLowerCase() === value.toLowerCase(),
+    (note) =>
+      note.name.trim().toLowerCase() === author.toLowerCase() &&
+      note.text.trim().toLowerCase() === value.toLowerCase(),
   );
 
   if (duplicate) {
-    return 'That note is already pinned.';
+    return 'That note is already on the wall.';
   }
 
   return null;
@@ -82,4 +105,20 @@ export function canAddWallNote(notes: WallNote[]): boolean {
   const now = Date.now();
   const recentCount = notes.filter((note) => now - Date.parse(note.createdAt) < wallNoteRateLimitMs).length;
   return recentCount < wallNoteRateLimitCount;
+}
+
+export function formatWallNoteDate(value: string): string {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return 'Unknown date';
+  }
+
+  return date.toLocaleString(undefined, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
 }

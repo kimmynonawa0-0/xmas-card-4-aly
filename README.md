@@ -21,10 +21,11 @@ The project is intentionally local-first. Nothing is published or deployed until
 
 - Shows a closed Christmas notebook cover.
 - Opens like the physical card when you click the cover or drag the lower-left corner.
-- Reveals the inside spread with the ornament garland, layered tree, letter, and Freedom Wall.
+- Reveals the inside spread with the ornament garland, layered tree, and letter.
 - Lets you edit the card text inline and save it in this browser.
-- Opens the Freedom Wall after pressing the wall button, then stores notes in this browser.
-- Supports keyboard open/close, Escape to close the wall dialog, and reduced-motion preferences.
+- Turns the letter page to a dedicated Freedom Wall page.
+- Shows the Freedom Wall as a shared, one-way vertical feed with the writer’s name and date.
+- Supports keyboard open/close and reduced-motion preferences.
 
 ## Scripts
 
@@ -46,11 +47,14 @@ The real `.env` file is also ignored. Only `.env.example` is committed. `REFEREN
 
 ## Freedom Wall storage
 
-This first version stores Freedom Wall notes in the browser’s `localStorage`. That means:
+The Freedom Wall is a shared, one-way vertical feed on its own notebook page. Each message shows the writer's name and the date it was posted.
+
+This first version stores Freedom Wall messages in the browser’s `localStorage` when no backend is configured. That means:
 
 - Notes survive page reloads on the same device.
 - Notes are not shared between different visitors.
-- If you later want one public, shared wall, the project will need a backend before publishing.
+
+For a real shared wall, follow `docs/shared-wall.md` and add Supabase credentials to your local `.env`.
 
 ## Deployment
 

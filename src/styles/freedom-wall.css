@@ -1,0 +1,207 @@
+.freedom-wall-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: none;
+  z-index: 1;
+}
+
+.freedom-wall-page__header {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 3;
+}
+
+.freedom-wall-page__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.freedom-wall-page__sticker {
+  width: clamp(30px, 4cqw, 42px);
+  display: grid;
+  place-items: center;
+  transform: rotate(-8deg);
+  filter: drop-shadow(2px 3px 0 rgba(36, 31, 24, 0.12));
+}
+
+.freedom-wall-page__sticker svg {
+  width: 100%;
+  height: auto;
+}
+
+.freedom-wall-page__title {
+  margin: 0;
+  font-family: var(--script-font);
+  font-size: 4.4cqh;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.freedom-wall-page__back {
+  font-size: 1.4cqh;
+  padding: 0.8cqh 1.4cqh;
+}
+
+.freedom-wall-page__feed {
+  position: absolute;
+  top: 16%;
+  bottom: 38%;
+  left: 5%;
+  right: 5%;
+  overflow: auto;
+  padding: 1.2cqh 1.4cqh;
+  border: 2px solid var(--ink);
+  border-radius: 20px 16px 22px 18px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2.8cqh,
+      rgba(47, 122, 75, 0.07) 2.8cqh,
+      rgba(47, 122, 75, 0.07) calc(2.8cqh + 1px)
+    ),
+    rgba(255, 251, 240, 0.78);
+  box-shadow: 4px 6px 0 rgba(36, 31, 24, 0.08);
+  z-index: 2;
+}
+
+.freedom-wall-page__empty {
+  margin: 0;
+  padding: 2.4cqh 1cqh;
+  text-align: center;
+  font-family: var(--hand-font);
+  font-size: 1.6cqh;
+  color: var(--ink-soft);
+}
+
+.freedom-wall-page__composer {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 5%;
+  display: grid;
+  gap: 0.8cqh;
+  z-index: 3;
+}
+
+.freedom-wall-page__label {
+  font-family: var(--hand-font);
+  font-size: 1.2cqh;
+  color: var(--ink-soft);
+}
+
+.freedom-wall-page__name,
+.freedom-wall-page__input {
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: 14px 12px 16px 13px;
+  background: rgba(255, 251, 240, 0.86);
+  font-family: var(--hand-font);
+  color: var(--ink);
+}
+
+.freedom-wall-page__name {
+  height: 3.4cqh;
+  padding: 0 1.2cqh;
+  font-size: 1.5cqh;
+}
+
+.freedom-wall-page__input {
+  min-height: 7.8cqh;
+  padding: 1cqh 1.2cqh;
+  font-size: 1.5cqh;
+  resize: vertical;
+}
+
+.freedom-wall-page__error {
+  margin: 0;
+  padding: 1cqh 1.2cqh;
+  border: 2px solid #b3422f;
+  border-radius: 12px;
+  background: rgba(255, 229, 224, 0.72);
+  color: #8d2f22;
+  font-family: var(--hand-font);
+  font-size: 1.3cqh;
+}
+
+.freedom-wall-page__composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.freedom-wall-page__count {
+  font-family: var(--hand-font);
+  font-size: 1.1cqh;
+  color: rgba(36, 31, 24, 0.62);
+}
+
+.freedom-wall-page__submit {
+  font-size: 1.4cqh;
+  padding: 0.8cqh 1.6cqh;
+}
+
+.wall-message {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1cqh;
+  padding: 1.2cqh 0;
+}
+
+.wall-message + .wall-message {
+  border-top: 1px solid rgba(36, 31, 24, 0.12);
+}
+
+.wall-message__avatar {
+  width: 3.6cqh;
+  height: 3.6cqh;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--note-color, #fff3bf);
+  font-family: var(--script-font);
+  font-size: 1.6cqh;
+  color: var(--ink);
+}
+
+.wall-message__body {
+  min-width: 0;
+}
+
+.wall-message__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1cqh;
+}
+
+.wall-message__name {
+  font-family: var(--script-font);
+  font-size: 1.8cqh;
+  color: var(--ink);
+}
+
+.wall-message__date {
+  font-family: var(--hand-font);
+  font-size: 1.1cqh;
+  color: var(--ink-soft);
+}
+
+.wall-message__text {
+  margin: 0.4cqh 0 0;
+  font-family: var(--hand-font);
+  font-size: 1.5cqh;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}

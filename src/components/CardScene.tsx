@@ -40,6 +40,8 @@ export function CardScene({ content, editing, onFieldChange, notes, onAddNote, o
         data-state={state}
         style={{ x: spreadX, scale: spreadScale, willChange: 'transform' }}
       >
+        <div className="card-frame" aria-hidden="true" />
+        <div className="card-page-shadow" aria-hidden="true" />
         <div className="card-spine" />
 
         <div className="card-page card-page--right">

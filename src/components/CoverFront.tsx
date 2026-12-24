@@ -2,7 +2,7 @@ import type { CardContent } from '../lib/content';
 import { EditableText } from './EditableText';
 import { NotebookDoodles } from './NotebookDoodles';
 import { NotebookPaper } from './NotebookPaper';
-import { OrnamentRow } from './OrnamentRow';
+import { ReferenceBulbs } from './ReferenceBulbs';
 
 type CoverFrontProps = {
   content: CardContent;
@@ -15,8 +15,8 @@ export function CoverFront({ content, editing, onFieldChange }: CoverFrontProps)
     <div className="cover-front">
       <NotebookPaper variant="cover" />
 
-      <div className="cover-front__ornaments">
-        <OrnamentRow variant="cover" />
+      <div className="cover-front__reference-bulbs">
+        <ReferenceBulbs />
       </div>
 
       <div className="cover-front__title-wrap">

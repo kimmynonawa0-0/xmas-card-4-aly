@@ -3,12 +3,15 @@ import { describe, expect, it } from 'vitest';
 import { CoverBack } from './CoverBack';
 
 describe('CoverBack', () => {
-  it('renders the tree page with matching cover-style ornaments and a centered tree', () => {
+  it('renders the centered tree page with reference-style bulbs', () => {
     const { container } = render(<CoverBack />);
 
-    expect(container.querySelector('.cover-back__ornaments')).not.toBeNull();
-    expect(container.querySelector('.ornament-row')).not.toBeNull();
-    expect(container.querySelector('.cover-back__tree')).not.toBeNull();
-    expect(container.querySelector('.tree')).not.toBeNull();
+    const bulbs = container.querySelector('.cover-back__reference-bulbs');
+    const tree = container.querySelector('.cover-back__tree');
+
+    expect(bulbs).not.toBeNull();
+    expect(bulbs!.querySelector('.reference-bulbs')).not.toBeNull();
+    expect(tree).not.toBeNull();
+    expect(tree!.querySelector('.tree')).not.toBeNull();
   });
 });

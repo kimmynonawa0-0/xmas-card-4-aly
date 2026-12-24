@@ -2,6 +2,15 @@
 
 This pass keeps the physical Christmas notebook card as the hero artwork and adds a gentle, hand-crafted desk atmosphere around it.
 
+## Notebook redesign
+
+The notebook itself is now a hand-drawn sketchbook rather than a photo-backed card:
+
+- The cover uses cream sketchbook paper with a stitched binding, hanging ornaments, a taped title label, and cute star/heart/snowflake doodles.
+- The inside-left page centers the layered paper tree and adds hand-drawn doodles around it.
+- The inside-right page uses ruled paper, a hand-drawn letter panel, a taped Freedom Wall label, and a page tab.
+- Each page has its own stitched edge and subtle paper grain.
+
 ## Design direction
 
 - Warm desk background with a soft paper/board texture.

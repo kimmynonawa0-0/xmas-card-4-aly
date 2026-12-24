@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { maxWallNoteLength, type AddWallNoteResult, type WallNote } from '../lib/wall';
 import { NoteCard } from './NoteCard';
+import { SketchButton } from './SketchButton';
 
 type WallModalProps = {
   title: string;
@@ -90,19 +91,32 @@ export function WallModal({ title, notes, onClose, onSubmit, onDeleteNote }: Wal
 
       <section
         ref={panelRef}
-        className="wall-modal__panel"
+        className="wall-modal__panel sketch-paper"
         onKeyDown={trapFocus}
       >
+        <div className="wall-modal__tape" aria-hidden="true" />
         <header className="wall-modal__header">
-          <h2 className="wall-modal__title">{title}</h2>
-          <button
+          <div className="wall-modal__heading">
+            <span className="wall-modal__sticker" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path
+                  d="M16 3l4 8.5 9.5 1.2-7 6.7 1.8 9.6L16 24.8 8.7 29l1.8-9.6-7-6.7L13 11.5z"
+                  fill="var(--yellow)"
+                  stroke="var(--ink)"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <h2 className="wall-modal__title">{title}</h2>
+          </div>
+          <SketchButton
             className="wall-modal__close"
-            type="button"
             onClick={onClose}
             aria-label="Close Freedom Wall"
           >
             ✕
-          </button>
+          </SketchButton>
         </header>
 
         <div className="wall-modal__notes" aria-live="polite">
@@ -163,9 +177,13 @@ export function WallModal({ title, notes, onClose, onSubmit, onDeleteNote }: Wal
             <span className="wall-modal__count">
               {draft.length}/{maxWallNoteLength}
             </span>
-            <button className="wall-modal__submit" type="submit" disabled={!canSubmit}>
+            <SketchButton
+              className="wall-modal__submit"
+              type="submit"
+              disabled={!canSubmit}
+            >
               Pin it
-            </button>
+            </SketchButton>
           </div>
         </form>
       </section>

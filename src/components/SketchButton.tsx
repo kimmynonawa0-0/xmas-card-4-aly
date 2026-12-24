@@ -16,7 +16,7 @@ export function SketchButton({
 
   return (
     <button
-      type="button"
+      type={props.type ?? 'button'}
       className={`sketch-button ${variantClass} ${className}`.trim()}
       {...props}
     >

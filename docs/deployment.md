@@ -39,7 +39,10 @@ Never deploy or commit:
 
 - `reference/`
 - `public/reference/`
+- `public/audio/`
 - `.env`
 - any local database or exported notes that you do not intend to make public
 
 The local preview and `dist/` build use the private photos in `public/reference/` to match the physical card exactly. Those images are intentionally ignored by Git. If you later want to publish the app, either supply the images through your host’s private storage or replace them with committed artwork that you are allowed to publish.
+
+The background song in `public/audio/` is extracted from the private reference video, so it follows the same rule: Git ignores it, and the deployed site only plays music if the file is supplied locally or through your host’s private storage.

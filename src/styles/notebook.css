@@ -265,11 +265,20 @@
   transform: rotate(3deg);
 }
 
+.cover-back__ornaments {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  width: min(88%, 350px);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
 .cover-back__tree {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(78%, 320px);
+  width: min(84%, 350px);
   transform: translate(-50%, -50%);
   z-index: 2;
   filter: drop-shadow(6px 9px 0 rgba(36, 31, 24, 0.1));

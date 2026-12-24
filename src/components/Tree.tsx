@@ -6,44 +6,49 @@ export function Tree({ className = '' }: TreeProps) {
   return (
     <svg
       className={`tree ${className}`}
-      viewBox="0 0 220 270"
+      viewBox="0 0 240 300"
       role="img"
       aria-label="Layered paper Christmas tree"
       style={{ width: '100%', height: 'auto', display: 'block' }}
     >
       <path
-        d="M110 16 L128 48 L92 48 Z"
+        d="M120 8 L138 52 L102 52 Z"
         fill="var(--yellow)"
         stroke="var(--ink)"
-        strokeWidth="2"
+        strokeWidth="2.2"
         strokeLinejoin="round"
       />
+
       <path
-        d="M110 42 C145 76 178 105 196 146 L24 146 C42 105 75 76 110 42 Z"
+        d="M120 46 C162 88 198 120 220 168 L20 168 C42 120 78 88 120 46 Z"
         fill="var(--green)"
         stroke="var(--ink)"
-        strokeWidth="2.5"
+        strokeWidth="2.6"
         strokeLinejoin="round"
       />
+
       <path
-        d="M110 90 C144 126 173 155 190 201 L30 201 C47 155 76 126 110 90 Z"
+        d="M120 96 C162 140 198 172 220 222 L20 222 C42 172 78 140 120 96 Z"
         fill="var(--green-deep)"
         stroke="var(--ink)"
-        strokeWidth="2.5"
+        strokeWidth="2.6"
         strokeLinejoin="round"
       />
+
       <path
-        d="M110 138 C143 172 168 198 183 246 L37 246 C52 198 77 172 110 138 Z"
+        d="M120 146 C162 190 198 222 220 272 L20 272 C42 222 78 190 120 146 Z"
         fill="var(--green)"
         stroke="var(--ink)"
-        strokeWidth="2.5"
+        strokeWidth="2.6"
         strokeLinejoin="round"
       />
-      <rect x="100" y="242" width="20" height="22" rx="4" fill="#8b5a37" stroke="var(--ink)" strokeWidth="2" />
-      <circle cx="82" cy="122" r="5" fill="var(--pink)" stroke="var(--ink)" strokeWidth="1.4" />
-      <circle cx="138" cy="160" r="5" fill="var(--orange)" stroke="var(--ink)" strokeWidth="1.4" />
-      <circle cx="96" cy="205" r="5" fill="var(--yellow)" stroke="var(--ink)" strokeWidth="1.4" />
-      <circle cx="126" cy="226" r="5" fill="var(--lime)" stroke="var(--ink)" strokeWidth="1.4" />
+
+      <rect x="108" y="266" width="24" height="26" rx="5" fill="#8b5a37" stroke="var(--ink)" strokeWidth="2.2" />
+
+      <circle cx="88" cy="134" r="6" fill="var(--pink)" stroke="var(--ink)" strokeWidth="1.6" />
+      <circle cx="152" cy="176" r="6" fill="var(--orange)" stroke="var(--ink)" strokeWidth="1.6" />
+      <circle cx="104" cy="226" r="6" fill="var(--yellow)" stroke="var(--ink)" strokeWidth="1.6" />
+      <circle cx="140" cy="250" r="6" fill="var(--lime)" stroke="var(--ink)" strokeWidth="1.6" />
     </svg>
   );
 }

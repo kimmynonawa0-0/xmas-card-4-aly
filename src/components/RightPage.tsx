@@ -50,6 +50,13 @@ export function RightPage({ content, editing, onFieldChange, onTurnToWall }: Rig
             onChange={(value) => onFieldChange('letter', value)}
             ariaLabel="Christmas letter"
           />
+          <EditableText
+            className="letter-box__signature"
+            value={content.letterSignature}
+            editing={editing}
+            onChange={(value) => onFieldChange('letterSignature', value)}
+            ariaLabel="Letter signature"
+          />
         </div>
       </div>
 

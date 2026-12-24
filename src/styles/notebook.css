@@ -273,7 +273,7 @@
 
 .right-page__wall-turn {
   position: absolute;
-  top: 68%;
+  top: 72%;
   left: 50%;
   transform: translateX(-50%);
   z-index: 4;
@@ -336,9 +336,9 @@
 
 .right-page__letter-slot {
   left: 10%;
-  top: 27%;
+  top: 24%;
   width: 80%;
-  height: 34%;
+  height: 40%;
   place-items: start start;
 }
 
@@ -353,23 +353,38 @@
     repeating-linear-gradient(
       to bottom,
       transparent 0,
-      transparent 2.6cqh,
-      rgba(47, 122, 75, 0.08) 2.6cqh,
-      rgba(47, 122, 75, 0.08) calc(2.6cqh + 1px)
+      transparent 2.8cqh,
+      rgba(47, 122, 75, 0.08) 2.8cqh,
+      rgba(47, 122, 75, 0.08) calc(2.8cqh + 1px)
     ),
     rgba(255, 251, 240, 0.82);
   box-shadow: 4px 6px 0 rgba(36, 31, 24, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1cqh;
 }
 
 .letter-box__text {
   margin: 0;
   width: 100%;
-  height: 100%;
-  font-family: var(--hand-font);
-  font-size: 1.8cqh;
-  line-height: 2.6cqh;
+  flex: 1 1 auto;
+  font-family: var(--script-font);
+  font-size: clamp(18px, 2.8cqh, 24px);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
   text-align: left;
   color: var(--ink);
   white-space: pre-wrap;
   overflow: auto;
+}
+
+.letter-box__signature {
+  align-self: flex-end;
+  margin: 0;
+  font-family: var(--script-font);
+  font-weight: 700;
+  font-size: clamp(20px, 3.2cqh, 26px);
+  line-height: 1;
+  text-align: right;
+  color: var(--ink);
 }

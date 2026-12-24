@@ -111,22 +111,8 @@
 .right-page {
   position: absolute;
   inset: 0;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   overflow: hidden;
-}
-
-.cover-front {
-  background-image: url('/reference/cover-clean.jpg');
-}
-
-.cover-back {
-  background-image: url('/reference/inside-left.jpg');
-}
-
-.right-page {
-  background-image: url('/reference/inside-right-clean.jpg');
+  background: none;
 }
 
 .text-slot {

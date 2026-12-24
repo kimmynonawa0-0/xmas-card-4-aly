@@ -273,15 +273,17 @@
 
 .cover-back__tree {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+  left: 50%;
+  top: 50%;
+  width: min(96%, 430px);
+  transform: translate(-50%, -50%);
   z-index: 3;
   pointer-events: none;
 }
 
 .cover-back__tree svg {
-  width: min(84%, 350px);
+  display: block;
+  width: 100%;
   height: auto;
   filter: drop-shadow(6px 9px 0 rgba(36, 31, 24, 0.1));
 }

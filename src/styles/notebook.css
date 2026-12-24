@@ -273,14 +273,18 @@
 
 .right-page__wall-turn {
   position: absolute;
-  right: 5%;
-  bottom: 5%;
+  top: 68%;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 4;
 }
 
 .right-page__wall-turn .sketch-button {
-  font-size: 1.5cqh;
-  padding: 0.9cqh 1.8cqh;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: clamp(18px, 3cqh, 22px);
+  padding: 1.2cqh 2.2cqh;
 }
 
 .cover-back__tree {

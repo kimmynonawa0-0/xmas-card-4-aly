@@ -1,0 +1,92 @@
+.sketch-button {
+  --sketch-stroke: var(--ink);
+  --sketch-shadow: rgba(36, 31, 24, 0.16);
+
+  position: relative;
+  border: 2px solid var(--sketch-stroke);
+  border-radius: 18px 16px 22px 15px;
+  padding: 0.52em 1.2em;
+  font-family: var(--hand-font);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+  background: rgba(255, 251, 240, 0.88);
+  box-shadow:
+    3px 4px 0 var(--sketch-shadow),
+    inset 0 0 10px rgba(126, 100, 66, 0.08);
+  transition:
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.sketch-button::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(36, 31, 24, 0.18);
+  border-radius: 14px 12px 18px 11px;
+  pointer-events: none;
+}
+
+.sketch-button:hover {
+  transform: translateY(-2px) rotate(-0.4deg);
+  box-shadow:
+    4px 7px 0 var(--sketch-shadow),
+    inset 0 0 10px rgba(126, 100, 66, 0.1);
+}
+
+.sketch-button:active {
+  transform: translateY(1px);
+  box-shadow: 2px 3px 0 var(--sketch-shadow);
+}
+
+.sketch-button:disabled {
+  opacity: 0.48;
+  transform: none;
+  box-shadow: 2px 3px 0 rgba(36, 31, 24, 0.1);
+}
+
+.sketch-button--solid {
+  background: rgba(255, 251, 240, 0.88);
+}
+
+.sketch-button--ghost {
+  background: rgba(245, 234, 215, 0.78);
+}
+
+.sketch-button--ghost:hover {
+  background: rgba(245, 234, 215, 0.9);
+}
+
+.app-toolbar .sketch-button {
+  font-size: 1rem;
+}
+
+.wall-box__open.sketch-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqh;
+  padding: 0.6cqh 1.5cqh;
+  font-size: 2cqh;
+}
+
+.sketch-paper {
+  position: relative;
+  border: 2px solid var(--ink);
+  border-radius: 22px 18px 24px 19px;
+  background:
+    radial-gradient(circle at 20% 16%, rgba(255, 255, 255, 0.55), transparent 42%),
+    radial-gradient(circle at 74% 84%, rgba(126, 100, 66, 0.08), transparent 48%),
+    rgba(245, 234, 215, 0.92);
+  box-shadow: 0 18px 40px rgba(72, 55, 34, 0.16);
+}
+
+.sketch-paper::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(36, 31, 24, 0.16);
+  border-radius: 18px 15px 20px 14px;
+  pointer-events: none;
+}

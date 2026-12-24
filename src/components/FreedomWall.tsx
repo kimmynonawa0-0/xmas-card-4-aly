@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { AddWallNoteResult, WallNote } from '../lib/wall';
+import { SketchButton } from './SketchButton';
 import { WallModal } from './WallModal';
 
 type FreedomWallProps = {
@@ -14,15 +15,14 @@ export function FreedomWall({ title, notes, onAddNote, onDeleteNote }: FreedomWa
 
   return (
     <>
-      <button
+      <SketchButton
         className="wall-box__open"
-        type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
       >
         <span aria-hidden="true">✷</span>
         Open the wall
-      </button>
+      </SketchButton>
 
       {open ? (
         <WallModal

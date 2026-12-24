@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CardScene } from './components/CardScene';
 import { DeskScene } from './components/DeskScene';
+import { SketchButton } from './components/SketchButton';
 import {
   defaultCardContent,
   loadCardContent,
@@ -61,21 +62,18 @@ export default function App() {
     <main className="app-shell">
       <DeskScene />
       <div className="app-toolbar" role="toolbar" aria-label="Card tools">
-        <button
-          className="app-toolbar__button"
-          type="button"
+        <SketchButton
           onClick={() => setEditing((value) => !value)}
         >
           {editing ? '✓ Done' : '✎ Edit text'}
-        </button>
+        </SketchButton>
         {editing ? (
-          <button
-            className="app-toolbar__button app-toolbar__button--ghost"
-            type="button"
+          <SketchButton
+            variant="ghost"
             onClick={() => setContent(defaultCardContent)}
           >
             ↺ Reset
-          </button>
+          </SketchButton>
         ) : null}
       </div>
 

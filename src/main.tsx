@@ -8,6 +8,7 @@ import './styles/design.css';
 import './styles/card.css';
 import './styles/wall.css';
 import './styles/desk.css';
+import './styles/sketch.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

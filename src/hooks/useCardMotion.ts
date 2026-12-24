@@ -13,8 +13,11 @@ type CardMotion = {
   progress: MotionValue<number>;
   open: boolean;
   coverRotateY: MotionValue<number>;
+  coverBend: MotionValue<number>;
   spreadX: MotionValue<string>;
   spreadScale: MotionValue<number>;
+  spreadTilt: MotionValue<number>;
+  shadowOpacity: MotionValue<number>;
   edgeOpacity: MotionValue<number>;
   toggleOpen: () => void;
   handlePointerDown: (event: React.PointerEvent<HTMLDivElement>) => void;
@@ -34,8 +37,11 @@ export function useCardMotion(): CardMotion {
   const startProgress = useRef(0);
 
   const coverRotateY = useTransform(progress, [0, 1], [0, -180]);
+  const coverBend = useTransform(progress, [0, 0.5, 1], [0, -1.3, 0]);
   const spreadX = useTransform(progress, [0, 1], ['-25%', '0%']);
   const spreadScale = useTransform(progress, [0, 1], [1, 0.88]);
+  const spreadTilt = useTransform(progress, [0, 1], [0, -0.5]);
+  const shadowOpacity = useTransform(progress, [0, 1], [0.24, 0.14]);
   const edgeOpacity = useTransform(progress, [0, 0.28, 1], [1, 0.72, 0]);
 
   const commitOpen = useCallback(
@@ -136,8 +142,11 @@ export function useCardMotion(): CardMotion {
     progress,
     open,
     coverRotateY,
+    coverBend,
     spreadX,
     spreadScale,
+    spreadTilt,
+    shadowOpacity,
     edgeOpacity,
     toggleOpen,
     handlePointerDown,

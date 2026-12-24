@@ -89,8 +89,8 @@
   overflow: hidden;
   border-radius: 10px;
   box-shadow:
-    0 24px 40px rgba(62, 47, 29, 0.25),
-    inset 0 0 26px rgba(126, 100, 66, 0.12);
+    0 18px 36px rgba(62, 47, 29, 0.18),
+    inset 0 0 22px rgba(126, 100, 66, 0.1);
   container-type: size;
 }
 

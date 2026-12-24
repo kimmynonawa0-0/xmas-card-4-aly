@@ -79,6 +79,11 @@
   filter: drop-shadow(4px 6px 0 rgba(36, 31, 24, 0.16));
 }
 
+.desk-sticker:active {
+  transform: scale(0.97) rotate(0deg);
+  filter: drop-shadow(2px 3px 0 rgba(36, 31, 24, 0.12));
+}
+
 .desk-tape {
   position: absolute;
   width: clamp(88px, 11vw, 140px);

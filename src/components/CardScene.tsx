@@ -19,8 +19,11 @@ export function CardScene({ content, editing, onFieldChange, notes, onAddNote, o
   const {
     open,
     coverRotateY,
+    coverBend,
     spreadX,
     spreadScale,
+    spreadTilt,
+    shadowOpacity,
     edgeOpacity,
     handlePointerDown,
     handlePointerMove,
@@ -38,10 +41,19 @@ export function CardScene({ content, editing, onFieldChange, notes, onAddNote, o
       <motion.div
         className="card-spread"
         data-state={state}
-        style={{ x: spreadX, scale: spreadScale, willChange: 'transform' }}
+        style={{
+          x: spreadX,
+          scale: spreadScale,
+          rotateX: spreadTilt,
+          willChange: 'transform',
+        }}
       >
         <div className="card-frame" aria-hidden="true" />
-        <div className="card-page-shadow" aria-hidden="true" />
+        <motion.div
+          className="card-page-shadow"
+          aria-hidden="true"
+          style={{ opacity: shadowOpacity }}
+        />
         <div className="card-spine" />
 
         <div className="card-page card-page--right">
@@ -64,6 +76,7 @@ export function CardScene({ content, editing, onFieldChange, notes, onAddNote, o
           aria-label={open ? 'Close the Christmas notebook' : 'Open the Christmas notebook'}
           style={{
             rotateY: coverRotateY,
+            rotateZ: coverBend,
             transformOrigin: 'left center',
             willChange: 'transform',
           }}

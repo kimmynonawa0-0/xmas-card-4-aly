@@ -1,0 +1,123 @@
+.desk-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.desk-scene__paper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.52), transparent 38%),
+    radial-gradient(circle at 78% 82%, rgba(140, 105, 68, 0.16), transparent 48%),
+    linear-gradient(145deg, #f7efdd, #eadfc6);
+}
+
+.desk-scene__board {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(126, 100, 66, 0.05) 0,
+      rgba(126, 100, 66, 0.05) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(126, 100, 66, 0.03) 0,
+      rgba(126, 100, 66, 0.03) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+  mask-image: radial-gradient(ellipse at center, transparent 36%, black 82%);
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 36%, black 82%);
+}
+
+.desk-sticker {
+  position: absolute;
+  width: clamp(52px, 6vw, 86px);
+  filter: drop-shadow(3px 4px 0 rgba(36, 31, 24, 0.12));
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 220ms ease;
+}
+
+.desk-sticker svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.desk-sticker--star {
+  top: clamp(16px, 4vh, 40px);
+  left: clamp(16px, 4vw, 46px);
+  transform: rotate(-10deg);
+}
+
+.desk-sticker--ornament {
+  top: clamp(60px, 12vh, 130px);
+  right: clamp(16px, 4vw, 48px);
+  transform: rotate(12deg);
+}
+
+.desk-sticker--candy {
+  bottom: clamp(18px, 6vh, 50px);
+  left: clamp(20px, 5vw, 58px);
+  transform: rotate(-7deg);
+}
+
+.desk-sticker--heart {
+  bottom: clamp(60px, 12vh, 130px);
+  right: clamp(18px, 4vw, 52px);
+  transform: rotate(9deg);
+}
+
+.desk-sticker:hover {
+  transform: scale(1.06) rotate(0deg);
+  filter: drop-shadow(4px 6px 0 rgba(36, 31, 24, 0.16));
+}
+
+.desk-tape {
+  position: absolute;
+  width: clamp(88px, 11vw, 140px);
+  height: 28px;
+  background: rgba(242, 211, 94, 0.34);
+  border-left: 1px dashed rgba(36, 31, 24, 0.16);
+  border-right: 1px dashed rgba(36, 31, 24, 0.16);
+  box-shadow: 0 3px 8px rgba(72, 55, 34, 0.08);
+}
+
+.desk-tape--top-left {
+  top: clamp(38px, 8vh, 76px);
+  left: clamp(14px, 3vw, 40px);
+  transform: rotate(-8deg);
+}
+
+.desk-tape--top-right {
+  top: clamp(38px, 8vh, 76px);
+  right: clamp(14px, 3vw, 40px);
+  transform: rotate(8deg);
+}
+
+.desk-tape--bottom-left {
+  bottom: clamp(38px, 8vh, 76px);
+  left: clamp(14px, 3vw, 40px);
+  transform: rotate(7deg);
+}
+
+.desk-tape--bottom-right {
+  bottom: clamp(38px, 8vh, 76px);
+  right: clamp(14px, 3vw, 40px);
+  transform: rotate(-7deg);
+}
+
+@media (max-width: 720px) {
+  .desk-sticker--ornament,
+  .desk-sticker--heart,
+  .desk-tape--top-right,
+  .desk-tape--bottom-right {
+    display: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CardScene } from './components/CardScene';
+import { DeskScene } from './components/DeskScene';
 import {
   defaultCardContent,
   loadCardContent,
@@ -58,6 +59,7 @@ export default function App() {
 
   return (
     <main className="app-shell">
+      <DeskScene />
       <div className="app-toolbar" role="toolbar" aria-label="Card tools">
         <button
           className="app-toolbar__button"

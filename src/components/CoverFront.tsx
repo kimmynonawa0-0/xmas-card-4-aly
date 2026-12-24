@@ -1,5 +1,8 @@
 import type { CardContent } from '../lib/content';
 import { EditableText } from './EditableText';
+import { NotebookDoodles } from './NotebookDoodles';
+import { NotebookPaper } from './NotebookPaper';
+import { OrnamentRow } from './OrnamentRow';
 
 type CoverFrontProps = {
   content: CardContent;
@@ -10,17 +13,25 @@ type CoverFrontProps = {
 export function CoverFront({ content, editing, onFieldChange }: CoverFrontProps) {
   return (
     <div className="cover-front">
-      <div className="text-slot cover-front__title-slot">
-        <div className="text-slot__content">
-          <EditableText
-            className="cover-front__title"
-            value={content.coverTitle}
-            editing={editing}
-            onChange={(value) => onFieldChange('coverTitle', value)}
-            ariaLabel="Cover title"
-          />
-        </div>
+      <NotebookPaper variant="cover" />
+
+      <div className="cover-front__ornaments">
+        <OrnamentRow variant="cover" />
       </div>
+
+      <div className="cover-front__title-wrap">
+        <div className="cover-front__title-tape" aria-hidden="true" />
+        <EditableText
+          className="cover-front__title"
+          value={content.coverTitle}
+          editing={editing}
+          onChange={(value) => onFieldChange('coverTitle', value)}
+          ariaLabel="Cover title"
+        />
+      </div>
+
+      <NotebookDoodles variant="cover" />
+      <div className="cover-front__tab" aria-hidden="true" />
     </div>
   );
 }

@@ -9,6 +9,7 @@ import './styles/card.css';
 import './styles/wall.css';
 import './styles/desk.css';
 import './styles/sketch.css';
+import './styles/notebook.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

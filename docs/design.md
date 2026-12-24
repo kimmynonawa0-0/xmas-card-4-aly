@@ -1,0 +1,39 @@
+# Cute sketchbook design notes
+
+This pass keeps the physical Christmas notebook card as the hero artwork and adds a gentle, hand-crafted desk atmosphere around it.
+
+## Design direction
+
+- Warm desk background with a soft paper/board texture.
+- Four cute stickers placed outside the card area:
+  - star
+  - ornament
+  - candy cane
+  - heart
+- Washi tape strips in the outer corners, away from the card pages.
+- Hand-drawn sketchbook controls for:
+  - Edit text / Done
+  - Reset
+  - Open the wall
+  - Pin it
+  - Close Freedom Wall
+- Freedom Wall notes look like small paper notes with washi tape and a slight rotation.
+- The modal uses a sketchbook paper panel with a tape strip and a tiny star sticker.
+
+## Motion direction
+
+- The original notebook hinge motion is preserved.
+- The cover now has a very subtle paper-bend during the turn.
+- The spread has a gentle tilt and softer shadow while opening.
+- Desk stickers have playful hover/press micro-interactions.
+- Reduced-motion preferences still disable the extra animation.
+
+## Reference inspiration
+
+These repositories were used as visual inspiration only, not as copied code:
+
+- `mortspace/Deskfolio` — desk scene, stickers, hand-drawn underlines
+- `SarthakRawat-1/sketchbook-ui` — hand-drawn UI components and paper textures
+- `MengTo/sketchbook` — paper bending and sketchbook motion
+
+The private photos in `reference/` remain the source of truth for the card artwork. They are never committed.

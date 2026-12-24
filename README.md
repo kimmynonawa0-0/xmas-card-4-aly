@@ -61,3 +61,7 @@ npm run build
 ```
 
 Then deploy the generated `dist/` folder to any static host. See `docs/deployment.md` for notes about hosting and about when a backend is required.
+
+## Design notes
+
+The cute sketchbook pass is documented in `docs/design.md`. It adds a warm desk scene, hand-drawn controls, paper-style Freedom Wall notes, and subtle paper-bend motion while keeping the physical reference card as the main artwork.

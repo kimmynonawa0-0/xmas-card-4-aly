@@ -8,7 +8,7 @@ export function CoverBack() {
     <div className="cover-back" aria-label="Inside left page">
       <NotebookPaper variant="left" />
       <div className="cover-back__reference-bulbs">
-        <ReferenceBulbs />
+        <ReferenceBulbs variant="tree" />
       </div>
       <div className="cover-back__tree">
         <Tree />

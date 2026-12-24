@@ -1,8 +1,16 @@
 type ReferenceBulbsProps = {
+  variant?: 'cover' | 'tree';
   className?: string;
 };
 
-const bulbs = [
+type Bulb = {
+  x: number;
+  y: number;
+  radius: number;
+  color: string;
+};
+
+const coverBulbs: Bulb[] = [
   { x: 103, y: 500, radius: 26, color: '#8a213f' },
   { x: 193, y: 444, radius: 26, color: '#7c821e' },
   { x: 391, y: 506, radius: 28, color: '#b45215' },
@@ -11,20 +19,38 @@ const bulbs = [
   { x: 754, y: 384, radius: 29, color: '#b02e50' },
 ];
 
-export function ReferenceBulbs({ className = '' }: ReferenceBulbsProps) {
+const treeBulbs: Bulb[] = [
+  { x: 148, y: 490, radius: 16, color: '#acb93a' },
+  { x: 200, y: 506, radius: 16, color: '#c75470' },
+  { x: 248, y: 582, radius: 15, color: '#c2723b' },
+  { x: 326, y: 632, radius: 17, color: '#c24c67' },
+  { x: 398, y: 678, radius: 15, color: '#c2662d' },
+  { x: 490, y: 756, radius: 17, color: '#b3bd3a' },
+];
+
+export function ReferenceBulbs({
+  variant = 'cover',
+  className = '',
+}: ReferenceBulbsProps) {
+  const bulbs = variant === 'tree' ? treeBulbs : coverBulbs;
+  const label =
+    variant === 'tree'
+      ? 'Hanging Christmas bulbs matching the inside-left reference page'
+      : 'Hanging Christmas bulbs matching the reference cover';
+
   return (
     <svg
       className={`reference-bulbs ${className}`}
       viewBox="0 0 960 1280"
       role="img"
-      aria-label="Hanging Christmas bulbs matching the reference cover"
+      aria-label={label}
       preserveAspectRatio="xMidYMid slice"
     >
       {bulbs.map((bulb) => {
         const capTop = bulb.y - bulb.radius - 12;
 
         return (
-          <g key={`${bulb.x}-${bulb.y}`}>
+          <g key={`${variant}-${bulb.x}-${bulb.y}`}>
             <line
               x1={bulb.x}
               y1={0}

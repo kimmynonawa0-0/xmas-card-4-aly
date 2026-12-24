@@ -11,6 +11,10 @@ describe('CoverBack', () => {
 
     expect(bulbs).not.toBeNull();
     expect(bulbs!.querySelector('.reference-bulbs')).not.toBeNull();
+    expect(bulbs!.querySelector('.reference-bulbs')).toHaveAttribute(
+      'aria-label',
+      'Hanging Christmas bulbs matching the inside-left reference page',
+    );
     expect(tree).not.toBeNull();
     expect(tree!.querySelector('.tree')).not.toBeNull();
   });

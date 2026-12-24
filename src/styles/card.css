@@ -60,6 +60,8 @@
 
 .card-page--right {
   left: 50%;
+  z-index: 1;
+  isolation: isolate;
 }
 
 .card-cover {
@@ -73,7 +75,7 @@
   cursor: grab;
   touch-action: none;
   user-select: none;
-  z-index: 2;
+  z-index: 3;
   will-change: transform;
 }
 

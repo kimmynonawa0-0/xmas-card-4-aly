@@ -21,6 +21,7 @@ export function FreedomWallPage({ title, notes, onAddNote, onTurnBack }: Freedom
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
   const feedRef = useRef<HTMLDivElement | null>(null);
+  const messageRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
     const feed = feedRef.current;
@@ -29,6 +30,15 @@ export function FreedomWallPage({ title, notes, onAddNote, onTurnBack }: Freedom
       feed.scrollTop = feed.scrollHeight;
     }
   }, [notes]);
+
+  useEffect(() => {
+    const textarea = messageRef.current;
+
+    if (textarea) {
+      textarea.style.height = 'auto';
+      textarea.style.height = `${Math.max(textarea.scrollHeight, 96)}px`;
+    }
+  }, [message]);
 
   const canSubmit = name.trim().length > 0 && message.trim().length > 0 && !error;
 
@@ -111,6 +121,7 @@ export function FreedomWallPage({ title, notes, onAddNote, onTurnBack }: Freedom
         </label>
         <textarea
           id="freedom-wall-message"
+          ref={messageRef}
           className="freedom-wall-page__input"
           value={message}
           maxLength={maxWallNoteLength}
@@ -121,7 +132,7 @@ export function FreedomWallPage({ title, notes, onAddNote, onTurnBack }: Freedom
             }
           }}
           placeholder="Write something for the wall…"
-          rows={3}
+          rows={4}
         />
 
         {error ? (

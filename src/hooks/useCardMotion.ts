@@ -126,13 +126,13 @@ export function useCardMotion(): CardMotion {
         ? current > 0.5
           ? 1
           : 0
-        : startProgress.current > 0.5
+        : open
           ? 0
           : 1;
 
       commitOpen(target === 1);
     },
-    [commitOpen, progress],
+    [commitOpen, open, progress],
   );
 
   const handleKeyDown = useCallback(

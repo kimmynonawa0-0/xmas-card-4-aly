@@ -42,6 +42,15 @@ describe('wall note validation', () => {
     expect(validateWallNote('Alex', '   ', [])).toBe('Write something first.');
   });
 
+  it('uses a 1000 character message limit', () => {
+    expect(maxWallNoteLength).toBe(1000);
+  });
+
+  it('accepts messages at the length limit', () => {
+    const text = 'a'.repeat(maxWallNoteLength);
+    expect(validateWallNote('Alex', text, [])).toBeNull();
+  });
+
   it('rejects messages that are too long', () => {
     const text = 'a'.repeat(maxWallNoteLength + 1);
     expect(validateWallNote('Alex', text, [])).toBe(

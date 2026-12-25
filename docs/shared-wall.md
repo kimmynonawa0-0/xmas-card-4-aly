@@ -12,7 +12,7 @@ To share the wall between visitors:
 
 1. Create a Supabase project.
 2. Open the SQL editor.
-3. Run `supabase/schema.sql`.
+3. Run `supabase/schema.sql` (already have the table from an earlier setup? Run `supabase/raise-message-limit.sql` instead to update the message limit to 1000 characters).
 4. Copy the project URL and anon/public key.
 5. Add them to your local `.env`:
 
@@ -52,5 +52,5 @@ The "max 3 posts per minute" limit is tracked per browser in `localStorage`, so 
 | --- | --- | --- |
 | `id` | `uuid` | Automatically generated |
 | `name` | `text` | 1–40 characters |
-| `message` | `text` | 1–280 characters |
+| `message` | `text` | 1–1000 characters |
 | `created_at` | `timestamptz` | Automatically set by the database |

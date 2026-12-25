@@ -1,7 +1,7 @@
 create table if not exists public.wall_notes (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(btrim(name)) between 1 and 40),
-  message text not null check (char_length(btrim(message)) between 1 and 280),
+  message text not null check (char_length(btrim(message)) between 1 and 1000),
   created_at timestamptz not null default now()
 );
 
@@ -19,7 +19,7 @@ for insert
 to anon
 with check (
   char_length(btrim(name)) between 1 and 40
-  and char_length(btrim(message)) between 1 and 280
+  and char_length(btrim(message)) between 1 and 1000
 );
 
 create index if not exists wall_notes_created_at_idx

@@ -12,7 +12,7 @@ export type AddWallNoteResult = string | null;
 
 export const wallStorageKey = 'xmas-notebook-wall-notes-v1';
 export const wallPostLogStorageKey = 'xmas-notebook-wall-post-log-v1';
-export const maxWallNoteLength = 280;
+export const maxWallNoteLength = 1000;
 export const maxWallAuthorLength = 40;
 export const wallNoteRateLimitMs = 60_000;
 export const wallNoteRateLimitCount = 3;

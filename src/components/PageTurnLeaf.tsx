@@ -1,4 +1,4 @@
-import { motion, type MotionValue } from 'motion/react';
+import { motion, useTransform, type MotionValue } from 'motion/react';
 import type { ReactNode } from 'react';
 
 type PageTurnLeafProps = {
@@ -20,6 +20,15 @@ export function PageTurnLeaf({
   bend,
   shadowOpacity,
 }: PageTurnLeafProps) {
+  // WebKit can keep painting a preserve-3d face despite backface-visibility:
+  // hidden. Swap the visible face explicitly at the edge-on midpoint instead.
+  const frontVisibility = useTransform(rotateY, (value) =>
+    value < -90 ? 'hidden' : 'visible',
+  );
+  const backVisibility = useTransform(rotateY, (value) =>
+    value < -90 ? 'visible' : 'hidden',
+  );
+
   return (
     <motion.div
       className="page-turn-leaf"
@@ -32,12 +41,20 @@ export function PageTurnLeaf({
         willChange: 'transform',
       }}
     >
-      <div className="page-turn-leaf__face page-turn-leaf__face--front" aria-hidden={turned}>
+      <motion.div
+        className="page-turn-leaf__face page-turn-leaf__face--front"
+        style={{ visibility: frontVisibility }}
+        aria-hidden={turned}
+      >
         {front}
-      </div>
-      <div className="page-turn-leaf__face page-turn-leaf__face--back" aria-hidden={!turned}>
+      </motion.div>
+      <motion.div
+        className="page-turn-leaf__face page-turn-leaf__face--back"
+        style={{ visibility: backVisibility }}
+        aria-hidden={!turned}
+      >
         {back}
-      </div>
+      </motion.div>
       <motion.div
         className="page-turn-leaf__shadow"
         style={{ opacity: shadowOpacity }}

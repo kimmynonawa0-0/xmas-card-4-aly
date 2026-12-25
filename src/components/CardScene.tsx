@@ -33,6 +33,8 @@ export function CardScene({
     coverRotateY,
     coverBend,
     coverSkewY,
+    coverFrontVisibility,
+    coverBackVisibility,
     spreadX,
     spreadScale,
     spreadTilt,
@@ -125,16 +127,22 @@ export function CardScene({
           onPointerUp={handlePointerUp}
           onKeyDown={handleKeyDown}
         >
-          <div className="card-cover-face card-cover-face--front">
+          <motion.div
+            className="card-cover-face card-cover-face--front"
+            style={{ visibility: coverFrontVisibility }}
+          >
             <CoverFront content={content} editing={editing} onFieldChange={onFieldChange} />
             <PageCurl progress={progress} />
             <motion.div className="card-edge-handle" style={{ opacity: edgeOpacity }} aria-hidden="true">
               <span className="card-edge-handle__icon">↤</span>
             </motion.div>
-          </div>
-          <div className="card-cover-face card-cover-face--back">
+          </motion.div>
+          <motion.div
+            className="card-cover-face card-cover-face--back"
+            style={{ visibility: coverBackVisibility }}
+          >
             <CoverBack />
-          </div>
+          </motion.div>
         </motion.div>
       </motion.div>
     </div>

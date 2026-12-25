@@ -45,6 +45,40 @@ describe('CardScene', () => {
     expect(wallLayer).toHaveAttribute('aria-hidden', 'false');
   });
 
+  it('switches the visible card faces without relying on backface-visibility', () => {
+    saveOpenState(false);
+    saveTurnedState(false);
+
+    const { container, unmount } = renderScene();
+
+    expect(container.querySelector('.card-cover-face--front')).toHaveStyle({ visibility: 'visible' });
+    expect(container.querySelector('.card-cover-face--back')).toHaveStyle({ visibility: 'hidden' });
+    expect(container.querySelector('.page-turn-leaf__face--front')).toHaveStyle({
+      visibility: 'visible',
+    });
+    expect(container.querySelector('.page-turn-leaf__face--back')).toHaveStyle({
+      visibility: 'hidden',
+    });
+
+    unmount();
+  });
+
+  it('shows the matching face for a restored open, turned notebook', () => {
+    saveOpenState(true);
+    saveTurnedState(true);
+
+    const { container } = renderScene();
+
+    expect(container.querySelector('.card-cover-face--front')).toHaveStyle({ visibility: 'hidden' });
+    expect(container.querySelector('.card-cover-face--back')).toHaveStyle({ visibility: 'visible' });
+    expect(container.querySelector('.page-turn-leaf__face--front')).toHaveStyle({
+      visibility: 'hidden',
+    });
+    expect(container.querySelector('.page-turn-leaf__face--back')).toHaveStyle({
+      visibility: 'visible',
+    });
+  });
+
   it('hides the turned page when the notebook closes from the Freedom Wall page', async () => {
     const user = userEvent.setup();
     renderScene();

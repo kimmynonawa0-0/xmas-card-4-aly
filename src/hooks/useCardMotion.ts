@@ -16,6 +16,8 @@ type CardMotion = {
   coverRotateY: MotionValue<number>;
   coverBend: MotionValue<number>;
   coverSkewY: MotionValue<number>;
+  coverFrontVisibility: MotionValue<'hidden' | 'visible'>;
+  coverBackVisibility: MotionValue<'hidden' | 'visible'>;
   spreadX: MotionValue<string>;
   spreadScale: MotionValue<number>;
   spreadTilt: MotionValue<number>;
@@ -43,6 +45,15 @@ export function useCardMotion(): CardMotion {
   const coverRotateY = useTransform(progress, [0, 1], [0, -180]);
   const coverBend = useTransform(progress, [0, 0.5, 1], [0, -1.3, 0]);
   const coverSkewY = useTransform(progress, [0, 0.5, 1], [0, -1.4, 0]);
+  // WebKit does not reliably cull backface-visibility: hidden inside nested
+  // preserve-3d scenes, so explicitly hide whichever face points away at the
+  // edge-on midpoint (-90deg) of the cover flip.
+  const coverFrontVisibility = useTransform(progress, (value) =>
+    value > 0.5 ? 'hidden' : 'visible',
+  );
+  const coverBackVisibility = useTransform(progress, (value) =>
+    value > 0.5 ? 'visible' : 'hidden',
+  );
   const spreadX = useTransform(progress, [0, 1], ['-25%', '0%']);
   const spreadScale = useTransform(progress, [0, 1], [1, 0.88]);
   const spreadTilt = useTransform(progress, [0, 1], [0, -0.5]);
@@ -151,6 +162,8 @@ export function useCardMotion(): CardMotion {
     coverRotateY,
     coverBend,
     coverSkewY,
+    coverFrontVisibility,
+    coverBackVisibility,
     spreadX,
     spreadScale,
     spreadTilt,

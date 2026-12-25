@@ -162,6 +162,33 @@
   transform: rotate(-8deg);
 }
 
+/* The tree page shares the left page with hanging bulbs, so its doodles
+   tuck into the corners around the tree and the pixel pals. */
+.cover-back .notebook-doodles__star {
+  top: 8%;
+  left: 72%;
+  transform: rotate(10deg);
+}
+
+.cover-back .notebook-doodles__heart {
+  bottom: 5.5%;
+  right: 5.5%;
+  transform: rotate(9deg);
+}
+
+.cover-back .notebook-doodles__snowflake {
+  top: 21%;
+  left: 43%;
+  right: auto;
+  transform: rotate(8deg);
+}
+
+.cover-back .notebook-doodles__sparkle {
+  bottom: 6%;
+  left: 28.5%;
+  transform: rotate(-6deg);
+}
+
 .notebook-doodles--right .notebook-doodles__star {
   top: 12%;
   right: 10%;
@@ -289,9 +316,9 @@
 
 .cover-back__tree {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(70%, 320px);
+  left: 67%;
+  top: 52%;
+  width: 54%;
   transform: translate(-50%, -50%);
   z-index: 3;
   pointer-events: none;

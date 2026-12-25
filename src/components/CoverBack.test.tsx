@@ -17,5 +17,6 @@ describe('CoverBack', () => {
     );
     expect(tree).not.toBeNull();
     expect(tree!.querySelector('.tree')).not.toBeNull();
+    expect(container.querySelector('.pixel-page-pals')).not.toBeNull();
   });
 });

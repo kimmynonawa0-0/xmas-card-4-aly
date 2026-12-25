@@ -1,0 +1,91 @@
+/* Pixel-art pals pasted onto the inside-left tree page. */
+
+.pixel-page-pals {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.pixel-page-pal {
+  position: absolute;
+  display: block;
+  filter: drop-shadow(2px 3px 0 rgba(36, 31, 24, 0.16));
+}
+
+.pixel-page-pal svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+.pixel-page-pal--snowman {
+  left: 5.5%;
+  bottom: 8%;
+  width: 10cqw;
+  rotate: -4deg;
+}
+
+.pixel-page-pal--gingerbread {
+  left: 36.5%;
+  bottom: 6.5%;
+  width: 7.6cqw;
+  rotate: 4deg;
+}
+
+.pixel-page-pal--gift-a {
+  left: 57.5%;
+  top: 78.5%;
+  width: 8cqw;
+  rotate: -4deg;
+}
+
+.pixel-page-pal--gift-b {
+  left: 71.5%;
+  top: 82%;
+  width: 6.4cqw;
+  rotate: 5deg;
+}
+
+.pixel-page-pal--candy-cane {
+  left: 81%;
+  top: 21.5%;
+  width: 4.6cqw;
+  rotate: 8deg;
+}
+
+.pixel-page-pal--snowflake-a {
+  left: 50%;
+  top: 6.5%;
+  width: 5.4cqw;
+  animation: pixel-page-twinkle 3.2s ease-in-out -0.4s infinite;
+}
+
+.pixel-page-pal--snowflake-b {
+  left: 44%;
+  top: 33%;
+  width: 4.1cqw;
+  animation: pixel-page-twinkle 2.7s ease-in-out -1.2s infinite;
+}
+
+.pixel-page-pal--snowflake-c {
+  left: 87.5%;
+  top: 32%;
+  width: 4.4cqw;
+  animation: pixel-page-twinkle 3.5s ease-in-out -2s infinite;
+}
+
+@keyframes pixel-page-twinkle {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+
+  50% {
+    transform: scale(1.12) rotate(12deg);
+    opacity: 1;
+  }
+}

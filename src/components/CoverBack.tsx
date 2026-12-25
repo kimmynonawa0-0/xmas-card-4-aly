@@ -1,5 +1,6 @@
 import { NotebookDoodles } from './NotebookDoodles';
 import { NotebookPaper } from './NotebookPaper';
+import { PixelPagePals } from './PixelPagePals';
 import { ReferenceBulbs } from './ReferenceBulbs';
 import { Tree } from './Tree';
 
@@ -10,10 +11,11 @@ export function CoverBack() {
       <div className="cover-back__reference-bulbs">
         <ReferenceBulbs variant="tree" />
       </div>
+      <NotebookDoodles variant="left" />
       <div className="cover-back__tree">
         <Tree />
       </div>
-      <NotebookDoodles variant="left" />
+      <PixelPagePals />
       <div className="cover-back__tab" aria-hidden="true" />
     </div>
   );

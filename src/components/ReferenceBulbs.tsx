@@ -20,12 +20,12 @@ const coverBulbs: Bulb[] = [
 ];
 
 const treeBulbs: Bulb[] = [
-  { x: 148, y: 490, radius: 24, color: '#acb93a' },
-  { x: 200, y: 506, radius: 24, color: '#c75470' },
-  { x: 248, y: 582, radius: 24, color: '#c2723b' },
-  { x: 326, y: 632, radius: 24, color: '#c24c67' },
-  { x: 398, y: 678, radius: 24, color: '#c2662d' },
-  { x: 490, y: 756, radius: 24, color: '#b3bd3a' },
+  { x: 68, y: 505, radius: 24, color: '#acb93a' },
+  { x: 120, y: 590, radius: 24, color: '#c75470' },
+  { x: 172, y: 676, radius: 24, color: '#c2723b' },
+  { x: 224, y: 760, radius: 24, color: '#c24c67' },
+  { x: 276, y: 844, radius: 24, color: '#c2662d' },
+  { x: 328, y: 936, radius: 24, color: '#b3bd3a' },
 ];
 
 export function ReferenceBulbs({

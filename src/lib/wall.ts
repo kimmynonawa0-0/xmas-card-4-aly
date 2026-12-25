@@ -11,6 +11,7 @@ export type WallNote = {
 export type AddWallNoteResult = string | null;
 
 export const wallStorageKey = 'xmas-notebook-wall-notes-v1';
+export const wallPostLogStorageKey = 'xmas-notebook-wall-post-log-v1';
 export const maxWallNoteLength = 280;
 export const maxWallAuthorLength = 40;
 export const wallNoteRateLimitMs = 60_000;
@@ -101,10 +102,24 @@ export function validateWallNote(
   return null;
 }
 
-export function canAddWallNote(notes: WallNote[]): boolean {
-  const now = Date.now();
-  const recentCount = notes.filter((note) => now - Date.parse(note.createdAt) < wallNoteRateLimitMs).length;
-  return recentCount < wallNoteRateLimitCount;
+export function canPostWallNote(now = Date.now()): boolean {
+  return loadWallPostLog(now).length < wallNoteRateLimitCount;
+}
+
+export function recordWallPost(now = Date.now()): void {
+  saveJSON(wallPostLogStorageKey, [...loadWallPostLog(now), now]);
+}
+
+export function loadWallPostLog(now = Date.now()): number[] {
+  const raw = loadJSON<unknown>(wallPostLogStorageKey, []);
+  const entries = Array.isArray(raw) ? raw : [];
+  return entries.filter(
+    (entry): entry is number =>
+      typeof entry === 'number' &&
+      Number.isFinite(entry) &&
+      now - entry >= 0 &&
+      now - entry < wallNoteRateLimitMs,
+  );
 }
 
 export function formatWallNoteDate(value: string): string {

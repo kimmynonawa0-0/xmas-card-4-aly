@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { CardScene } from './components/CardScene';
 import { DeskScene } from './components/DeskScene';
 import { MusicToggle } from './components/MusicToggle';
+import { PixelChristmas } from './components/PixelChristmas';
 import { SketchButton } from './components/SketchButton';
+import { useBackgroundMusic } from './hooks/useBackgroundMusic';
 import {
   defaultCardContent,
   loadCardContent,
@@ -10,9 +12,10 @@ import {
   type CardContent,
 } from './lib/content';
 import {
-  canAddWallNote,
+  canPostWallNote,
   createWallNote,
   loadWallNotes,
+  recordWallPost,
   saveWallNotes,
   validateWallNote,
   type AddWallNoteResult,
@@ -25,6 +28,7 @@ import {
 } from './lib/wallClient';
 
 export default function App() {
+  const { isPlaying, toggle } = useBackgroundMusic();
   const [content, setContent] = useState<CardContent>(() => loadCardContent());
   const [editing, setEditing] = useState(false);
   const [notes, setNotes] = useState<WallNote[]>([]);
@@ -101,7 +105,7 @@ export default function App() {
         return validationError;
       }
 
-      if (!canAddWallNote(notes)) {
+      if (!canPostWallNote()) {
         return 'Easy there — you can post a few more in a minute.';
       }
 
@@ -110,6 +114,7 @@ export default function App() {
       if (isSupabaseConfigured) {
         try {
           const sharedNote = await saveSharedWallNote(note);
+          recordWallPost();
           setNotes((current) => [...current, sharedNote]);
           return null;
         } catch {
@@ -117,6 +122,7 @@ export default function App() {
         }
       }
 
+      recordWallPost();
       setNotes((current) => [...current, note]);
       return null;
     },
@@ -125,7 +131,9 @@ export default function App() {
 
   return (
     <main className="app-shell">
-      <DeskScene />
+      <DeskScene>
+        <PixelChristmas dancing={isPlaying} />
+      </DeskScene>
       <div className="app-toolbar" role="toolbar" aria-label="Card tools">
         <SketchButton
           onClick={() => setEditing((value) => !value)}
@@ -140,7 +148,7 @@ export default function App() {
             ↺ Reset
           </SketchButton>
         ) : null}
-        <MusicToggle />
+        <MusicToggle isPlaying={isPlaying} onToggle={toggle} />
       </div>
 
       <CardScene

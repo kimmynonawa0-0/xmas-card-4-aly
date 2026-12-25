@@ -1,9 +1,11 @@
 import { SketchButton } from './SketchButton';
-import { useBackgroundMusic } from '../hooks/useBackgroundMusic';
 
-export function MusicToggle() {
-  const { isPlaying, toggle } = useBackgroundMusic();
+type MusicToggleProps = {
+  isPlaying: boolean;
+  onToggle: () => void;
+};
 
+export function MusicToggle({ isPlaying, onToggle }: MusicToggleProps) {
   return (
     <SketchButton
       variant="ghost"
@@ -11,7 +13,7 @@ export function MusicToggle() {
       className={`music-toggle${isPlaying ? ' music-toggle--playing' : ''}`}
       aria-pressed={isPlaying}
       aria-label={isPlaying ? 'Mute background music' : 'Play background music'}
-      onClick={toggle}
+      onClick={onToggle}
     >
       <span className="music-toggle__icon" aria-hidden="true">
         {isPlaying ? '♫' : '♪'}

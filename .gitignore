@@ -1,7 +1,6 @@
 # Never commit the private reference material.
 /reference/
 /public/reference/
-/public/audio/
 
 # Local environment and build output.
 .env

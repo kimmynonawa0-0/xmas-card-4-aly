@@ -1,13 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import {
-  canAddWallNote,
+  canPostWallNote,
   createWallNote,
   formatWallNoteDate,
   loadWallNotes,
+  loadWallPostLog,
   maxWallAuthorLength,
   maxWallNoteLength,
+  recordWallPost,
   saveWallNotes,
   validateWallNote,
+  wallPostLogStorageKey,
   wallStorageKey,
   type WallNote,
 } from './wall';
@@ -59,23 +62,48 @@ describe('wall note validation', () => {
 });
 
 describe('wall note rate limiting', () => {
-  it('allows notes when the recent count is below the limit', () => {
-    const notes = [
-      makeNote({ createdAt: new Date(Date.now() - 10_000).toISOString() }),
-      makeNote({ createdAt: new Date(Date.now() - 20_000).toISOString() }),
-    ];
-
-    expect(canAddWallNote(notes)).toBe(true);
+  beforeEach(() => {
+    localStorage.clear();
   });
 
-  it('blocks notes when the recent count reaches the limit', () => {
-    const notes = [
-      makeNote({ createdAt: new Date(Date.now() - 10_000).toISOString() }),
-      makeNote({ createdAt: new Date(Date.now() - 20_000).toISOString() }),
-      makeNote({ createdAt: new Date(Date.now() - 30_000).toISOString() }),
+  it('allows notes when this browser has posted fewer than the limit', () => {
+    const now = Date.now();
+    recordWallPost(now - 20_000);
+    recordWallPost(now - 10_000);
+
+    expect(canPostWallNote(now)).toBe(true);
+  });
+
+  it('blocks notes when this browser reaches the limit', () => {
+    const now = Date.now();
+    recordWallPost(now - 30_000);
+    recordWallPost(now - 20_000);
+    recordWallPost(now - 10_000);
+
+    expect(canPostWallNote(now)).toBe(false);
+  });
+
+  it('does not count other visitors notes from the shared feed', () => {
+    const now = Date.now();
+    const wall = [
+      makeNote({ createdAt: new Date(now - 10_000).toISOString() }),
+      makeNote({ createdAt: new Date(now - 20_000).toISOString() }),
+      makeNote({ createdAt: new Date(now - 30_000).toISOString() }),
     ];
 
-    expect(canAddWallNote(notes)).toBe(false);
+    expect(wall).toHaveLength(3);
+    expect(canPostWallNote(now)).toBe(true);
+  });
+
+  it('forgets posts older than the rate limit window', () => {
+    const now = Date.now();
+    recordWallPost(now - 61_000);
+    recordWallPost(now - 20_000);
+
+    expect(loadWallPostLog(now)).toHaveLength(1);
+
+    recordWallPost(now);
+    expect(JSON.parse(localStorage.getItem(wallPostLogStorageKey) ?? '[]')).toHaveLength(2);
   });
 });
 

@@ -1,37 +1,41 @@
 # Deployment notes
 
-This project is currently a local-first static app. You can preview it with:
+The app is a static Vite build, so it can be hosted on GitHub Pages. The only server-side piece is the optional Supabase project that backs the shared Freedom Wall.
+
+## Build locally
 
 ```bash
 npm run dev
-```
-
-and build it with:
-
-```bash
 npm run build
+npm run preview
 ```
 
-## Static hosting
+`npm run build` outputs the static site to `dist/`. Because the site is served from a GitHub Pages project path, production builds use `/xmas-card-4-aly/` as their `base` (see `vite.config.ts`). `vite preview` serves the production build at `http://127.0.0.1:4173/xmas-card-4-aly/`.
 
-After `npm run build`, deploy the `dist/` directory to any static host, for example:
+## GitHub Pages deployment
 
-- Vercel
-- Cloudflare Pages
-- Netlify
-- GitHub Pages, if you choose to publish the code publicly
+The repository includes `.github/workflows/deploy.yml`, which builds and deploys on every push to `main` (and can be triggered manually from the Actions tab).
 
-No server runtime is required for the current version.
+One-time setup:
 
-## Before you publish
+1. Push this repository to GitHub.
+2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. This one-time step is required before the first workflow run can deploy.
+3. Optional, for the shared Freedom Wall: create a Supabase project and run `supabase/schema.sql` in its SQL editor. Then add repository variables under **Settings → Secrets and variables → Actions → Variables**:
+   - `VITE_SUPABASE_URL` — your Supabase project URL
+   - `VITE_SUPABASE_ANON_KEY` — your Supabase anon/public key
 
-1. Confirm the design in the local preview.
-2. Confirm the opening animation feels right.
-3. Decide whether the Freedom Wall should be:
-   - private to each visitor’s browser, or
-   - one shared public wall that everyone sees.
+   These are baked into the static bundle at build time. The anon key is meant to be public; never use the `service_role` key here. Without these variables the site still builds and the wall falls back to browser storage.
+4. Push to `main` or re-run the workflow after adding the variables. The site is published at `https://<user>.github.io/xmas-card-4-aly/`.
 
-The current build uses browser storage only. If you want a shared wall, add a backend before publishing; otherwise notes will not be visible to other visitors.
+The deploy workflow runs `npm test` before building, so a failing test blocks the publish.
+
+## Static hosting elsewhere
+
+After `npm run build`, deploy `dist/` to any static host (Vercel, Cloudflare Pages, Netlify). If the site is served from a domain root instead of a repository subpath, change the production `base` in `vite.config.ts` to `'/'`.
+
+## Audio
+
+`public/audio/mistletoe.mp3` is committed and published with the site. Vite copies it to `dist/audio/`, so the music toggle works on GitHub Pages.
 
 ## Private files
 
@@ -39,10 +43,7 @@ Never deploy or commit:
 
 - `reference/`
 - `public/reference/`
-- `public/audio/`
 - `.env`
 - any local database or exported notes that you do not intend to make public
 
-The local preview and `dist/` build use the private photos in `public/reference/` to match the physical card exactly. Those images are intentionally ignored by Git. If you later want to publish the app, either supply the images through your host’s private storage or replace them with committed artwork that you are allowed to publish.
-
-The background song in `public/audio/` is extracted from the private reference video, so it follows the same rule: Git ignores it, and the deployed site only plays music if the file is supplied locally or through your host’s private storage.
+The local `.env` is ignored by Git. The reference folder is private and is not part of the published build.

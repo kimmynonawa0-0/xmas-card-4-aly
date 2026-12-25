@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
@@ -34,6 +34,35 @@ describe('App', () => {
     expect(screen.getByText(/-miko/i)).toBeInTheDocument();
   });
 
+  it('shows the full updated Christmas letter in paragraphs', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Open the Christmas notebook' }));
+
+    const letter = screen.getByLabelText('Christmas letter');
+    expect(letter.textContent).toContain('ehehe.\n\nI know Christmas');
+    expect(letter).toHaveTextContent(/andito lang ako for u, wiling to listen/i);
+    expect(letter).toHaveTextContent(/im so proud of u alyyyy/i);
+    expect(letter).toHaveTextContent(
+      /makapunta narin jan sa australia tapos makiss ka mwehehe/i,
+    );
+  });
+
+  it('makes the pixel Christmas crew dance when the music plays', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<App />);
+    const scene = container.querySelector('.pixel-scene');
+
+    expect(scene).not.toHaveClass('pixel-scene--dancing');
+
+    await user.click(screen.getByRole('button', { name: 'Play background music' }));
+
+    await waitFor(() => {
+      expect(scene).toHaveClass('pixel-scene--dancing');
+    });
+  });
+
   it('does not show an inline Freedom Wall button on the letter page', () => {
     render(<App />);
 
@@ -59,16 +88,17 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: /post to wall/i }));
 
     await waitFor(() => {
-      expect(screen.getByText('You are appreciated')).toBeInTheDocument();
-      expect(screen.getByText('Alex')).toBeInTheDocument();
-    });
+      const feed = within(screen.getByRole('log'));
+      expect(feed.getByText('You are appreciated')).toBeInTheDocument();
+      expect(feed.getByText('Alex')).toBeInTheDocument();
 
-    const stored = JSON.parse(localStorage.getItem('xmas-notebook-wall-notes-v1') ?? '[]');
-    expect(stored).toHaveLength(1);
-    expect(stored[0]).toMatchObject({
-      name: 'Alex',
-      text: 'You are appreciated',
+      const stored = JSON.parse(localStorage.getItem('xmas-notebook-wall-notes-v1') ?? '[]');
+      expect(stored).toHaveLength(1);
+      expect(stored[0]).toMatchObject({
+        name: 'Alex',
+        text: 'You are appreciated',
+      });
+      expect(typeof stored[0].createdAt).toBe('string');
     });
-    expect(typeof stored[0].createdAt).toBe('string');
   });
 });

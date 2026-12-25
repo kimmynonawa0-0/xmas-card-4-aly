@@ -7,6 +7,7 @@ import './styles/global.css';
 import './styles/design.css';
 import './styles/card.css';
 import './styles/desk.css';
+import './styles/pixel.css';
 import './styles/sketch.css';
 import './styles/notebook.css';
 import './styles/notebook-motion.css';

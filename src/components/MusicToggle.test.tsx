@@ -1,8 +1,14 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useBackgroundMusic } from '../hooks/useBackgroundMusic';
 import { MusicToggle } from './MusicToggle';
 
 const storageKey = 'xmas-notebook-card-music-v1';
+
+function MusicHarness() {
+  const { isPlaying, toggle } = useBackgroundMusic();
+  return <MusicToggle isPlaying={isPlaying} onToggle={toggle} />;
+}
 
 describe('MusicToggle', () => {
   beforeEach(() => {
@@ -14,7 +20,7 @@ describe('MusicToggle', () => {
   });
 
   it('renders a hand-drawn music button that is off by default', () => {
-    render(<MusicToggle />);
+    render(<MusicHarness />);
 
     const button = screen.getByRole('button', { name: 'Play background music' });
     expect(button).toHaveClass('sketch-button', 'sketch-button--ghost', 'music-toggle');
@@ -23,7 +29,7 @@ describe('MusicToggle', () => {
   });
 
   it('plays the music when pressed', () => {
-    render(<MusicToggle />);
+    render(<MusicHarness />);
 
     const button = screen.getByRole('button', { name: 'Play background music' });
     fireEvent.click(button);
@@ -35,7 +41,7 @@ describe('MusicToggle', () => {
 
   it('waits for returning visitors who muted the song', () => {
     window.localStorage.setItem(storageKey, JSON.stringify({ muted: true }));
-    render(<MusicToggle />);
+    render(<MusicHarness />);
 
     const button = screen.getByRole('button', { name: 'Play background music' });
     expect(button).toHaveAttribute('aria-pressed', 'false');
@@ -49,7 +55,7 @@ describe('MusicToggle', () => {
 
   it('does not auto-start the song from a pointer press on the toggle', () => {
     const playSpy = vi.spyOn(HTMLMediaElement.prototype, 'play');
-    render(<MusicToggle />);
+    render(<MusicHarness />);
 
     const button = screen.getByRole('button', { name: 'Play background music' });
     fireEvent.pointerDown(button);

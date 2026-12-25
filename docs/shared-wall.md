@@ -1,10 +1,10 @@
 # Shared Freedom Wall setup
 
-The Freedom Wall is now a dedicated notebook page with a one-way vertical feed. Every message shows the writer's name and the date it was posted.
+The Freedom Wall is a dedicated notebook page with a one-way vertical feed. Every message shows the writer's name and the date it was posted.
 
-## Local preview
+## Local preview without a backend
 
-Without Supabase credentials, the app stores wall messages in your browser's `localStorage`. This keeps the local preview working before you create a backend.
+Without Supabase credentials, the app stores wall messages in your browser's `localStorage`. This keeps the local preview working before you create a backend. In this mode notes only live in that browser and are not shared between visitors.
 
 ## Shared mode
 
@@ -28,7 +28,23 @@ When those variables are present, the app will:
 - load messages from `public.wall_notes`
 - post new messages with the writer's name
 - poll for new shared messages every 20 seconds
-- fall back to local storage if Supabase is unavailable
+- fall back to local storage if Supabase is unavailable on load
+- show a friendly error if posting fails while Supabase is unreachable
+
+## GitHub Pages
+
+Add the same two values as repository variables (not secrets) under **Settings → Secrets and variables → Actions → Variables**:
+
+| Variable | Value |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anon/public key |
+
+The Pages workflow passes them into `npm run build`. The anon key is safe to expose in the frontend because row-level security limits anonymous access to reading and inserting notes; never put the `service_role` key in the build. If the variables are absent the deployed wall simply stays browser-only.
+
+## Rate limiting
+
+The "max 3 posts per minute" limit is tracked per browser in `localStorage`, so one visitor's posts never block anyone else. The duplicate check and the length limits still apply to the shared feed, and the database enforces the same name/message length constraints.
 
 ## Data shape
 

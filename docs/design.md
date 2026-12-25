@@ -30,11 +30,9 @@ The notebook itself is now a hand-drawn sketchbook rather than a photo-backed ca
   - heart
 - Washi tape strips in the outer corners, away from the card pages.
 - Hand-drawn sketchbook controls for:
-  - Edit text / Done
-  - Reset
   - Open the wall
-  - Pin it
-  - Close Freedom Wall
+  - Post to wall
+  - Letter (back to the letter page)
 - Freedom Wall notes look like small paper notes with washi tape and a slight rotation.
 - The modal uses a sketchbook paper panel with a tape strip and a tiny star sticker.
 

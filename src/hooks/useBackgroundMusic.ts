@@ -1,35 +1,26 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { loadJSON, saveJSON } from '../lib/storage';
 
 const MUSIC_SRC = 'audio/mistletoe.mp3';
-const MUSIC_STORAGE_KEY = 'xmas-notebook-card-music-v1';
 const TARGET_VOLUME = 0.5;
 const FADE_STEP = 0.05;
 const FADE_INTERVAL_MS = 100;
 
-type StoredMusicPrefs = {
-  muted: boolean;
-};
-
 type BackgroundMusic = {
   isPlaying: boolean;
-  toggle: () => void;
 };
-
-function getStoredMuted(): boolean {
-  return loadJSON<StoredMusicPrefs>(MUSIC_STORAGE_KEY, { muted: false }).muted;
-}
 
 /**
  * Loops the Christmas song softly in the background.
  *
- * Browsers block audible autoplay, so the song starts on the visitor's
- * first interaction (opening the notebook works nicely). Visitors who
- * muted the song on an earlier visit stay muted until they opt back in.
+ * The song tries to start immediately when the page opens. Browsers block
+ * audible autoplay until the visitor interacts with the page, so when the
+ * first attempt is rejected it retries on the first tap, click, or key press
+ * (opening the notebook cover is enough).
  */
 export function useBackgroundMusic(): BackgroundMusic {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const mutedRef = useRef(getStoredMuted());
+  // Start in the "playing" state so the pixel crew dances as soon as the
+  // page opens, even if the browser holds the audio until the first gesture.
+  const [isPlaying, setIsPlaying] = useState(true);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRef = useRef<number | null>(null);
 
@@ -80,22 +71,20 @@ export function useBackgroundMusic(): BackgroundMusic {
     [stopFade],
   );
 
-  const beginPlayback = useCallback(() => {
+  const startPlayback = useCallback(async (): Promise<boolean> => {
     const audio = audioRef.current;
 
-    if (!audio || mutedRef.current) {
-      return;
+    if (!audio) {
+      return false;
     }
 
-    fadeToVolume(TARGET_VOLUME);
-
-    const pending = audio.play();
-
-    if (pending instanceof Promise) {
-      pending.catch(() => {
-        // Autoplay was blocked or playback was interrupted; the music
-        // toggle is still available for the visitor.
-      });
+    try {
+      await audio.play();
+      fadeToVolume(TARGET_VOLUME);
+      return true;
+    } catch {
+      // Autoplay was blocked; the first interaction will try again.
+      return false;
     }
   }, [fadeToVolume]);
 
@@ -122,59 +111,41 @@ export function useBackgroundMusic(): BackgroundMusic {
     };
   }, [stopFade]);
 
-  // Wait for the visitor's first interaction before starting the song.
+  // Try to play right away, then fall back to the first visitor interaction.
   useEffect(() => {
-    if (mutedRef.current) {
-      return;
-    }
+    let disposed = false;
 
-    let started = false;
-
-    const start = (event: Event) => {
-      if (started) {
+    const tryStart = () => {
+      if (disposed) {
         return;
       }
 
-      const target = event.target;
-
-      if (target instanceof Element && target.closest('[data-music-toggle]')) {
-        // Let the music toggle speak for itself.
-        return;
-      }
-
-      started = true;
-      document.removeEventListener('pointerdown', start);
-      document.removeEventListener('keydown', start);
-      beginPlayback();
+      void startPlayback().then((started) => {
+        if (started) {
+          removeGestureListeners();
+        }
+      });
     };
 
-    document.addEventListener('pointerdown', start);
-    document.addEventListener('keydown', start);
+    const removeGestureListeners = () => {
+      document.removeEventListener('pointerdown', tryStart);
+      document.removeEventListener('touchstart', tryStart);
+      document.removeEventListener('click', tryStart);
+      document.removeEventListener('keydown', tryStart);
+    };
+
+    document.addEventListener('pointerdown', tryStart);
+    document.addEventListener('touchstart', tryStart);
+    document.addEventListener('click', tryStart);
+    document.addEventListener('keydown', tryStart);
+
+    tryStart();
 
     return () => {
-      document.removeEventListener('pointerdown', start);
-      document.removeEventListener('keydown', start);
+      disposed = true;
+      removeGestureListeners();
     };
-  }, [beginPlayback]);
+  }, [startPlayback]);
 
-  const toggle = useCallback(() => {
-    const audio = audioRef.current;
-
-    if (!audio) {
-      return;
-    }
-
-    if (audio.paused) {
-      mutedRef.current = false;
-      saveJSON(MUSIC_STORAGE_KEY, { muted: false });
-      beginPlayback();
-      return;
-    }
-
-    mutedRef.current = true;
-    saveJSON(MUSIC_STORAGE_KEY, { muted: true });
-    fadeToVolume(0, () => audio.pause());
-  }, [beginPlayback, fadeToVolume]);
-
-  return { isPlaying, toggle };
+  return { isPlaying };
 }

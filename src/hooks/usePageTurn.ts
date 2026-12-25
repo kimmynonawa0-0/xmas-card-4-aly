@@ -6,6 +6,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react';
+import { loadViewState, saveTurnedState } from '../lib/viewState';
 
 type PageTurn = {
   progress: MotionValue<number>;
@@ -18,8 +19,9 @@ type PageTurn = {
 };
 
 export function usePageTurn(): PageTurn {
-  const progress = useMotionValue(0);
-  const [turned, setTurned] = useState(false);
+  const [initialTurned] = useState(() => loadViewState().turned);
+  const progress = useMotionValue(initialTurned ? 1 : 0);
+  const [turned, setTurned] = useState(initialTurned);
   const reduceMotion = useReducedMotion();
 
   const rotateY = useTransform(progress, [0, 1], [0, -180]);
@@ -29,6 +31,7 @@ export function usePageTurn(): PageTurn {
   const turnTo = useCallback(
     (next: boolean) => {
       setTurned(next);
+      saveTurnedState(next);
 
       if (reduceMotion) {
         progress.set(next ? 1 : 0);

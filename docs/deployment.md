@@ -35,7 +35,7 @@ After `npm run build`, deploy `dist/` to any static host (Vercel, Cloudflare Pag
 
 ## Audio
 
-`public/audio/mistletoe.mp3` is committed and published with the site. Vite copies it to `dist/audio/`, so the music toggle works on GitHub Pages.
+`public/audio/mistletoe.mp3` is committed and published with the site. Vite copies it to `dist/audio/`, so the background song can play on GitHub Pages.
 
 ## Private files
 

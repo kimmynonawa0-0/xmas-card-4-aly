@@ -12,6 +12,12 @@
   will-change: transform;
 }
 
+/* A closed notebook never shows the flipped page or wall layer sticking out. */
+.card-spread[data-state='closed'] .page-turn-leaf,
+.card-spread[data-state='closed'] .card-page__wall-layer {
+  visibility: hidden;
+}
+
 .page-turn-leaf__face {
   position: absolute;
   inset: 0;

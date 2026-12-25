@@ -1,11 +1,15 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
 describe('App', () => {
   beforeEach(() => {
     localStorage.clear();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it('renders the closed Christmas notebook', () => {
@@ -49,18 +53,72 @@ describe('App', () => {
     );
   });
 
-  it('makes the pixel Christmas crew dance when the music plays', async () => {
-    const user = userEvent.setup();
+  it('makes the pixel Christmas crew dance and tries to start the music right away', async () => {
+    const playSpy = vi.spyOn(HTMLMediaElement.prototype, 'play');
     const { container } = render(<App />);
     const scene = container.querySelector('.pixel-scene');
 
-    expect(scene).not.toHaveClass('pixel-scene--dancing');
-
-    await user.click(screen.getByRole('button', { name: 'Play background music' }));
+    expect(scene).toHaveClass('pixel-scene--dancing');
 
     await waitFor(() => {
-      expect(scene).toHaveClass('pixel-scene--dancing');
+      expect(playSpy).toHaveBeenCalled();
     });
+  });
+
+  it('does not show edit text or music toolbar controls', () => {
+    render(<App />);
+
+    expect(screen.queryByRole('button', { name: /edit text/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /background music/i })).not.toBeInTheDocument();
+  });
+
+  it('restores the open notebook and current page after a reload', async () => {
+    const user = userEvent.setup();
+    const { container, unmount } = render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Open the Christmas notebook' }));
+    await user.click(screen.getByRole('button', { name: /freedom wall/i }));
+
+    expect(container.querySelector('.page-turn-leaf')).toHaveAttribute('data-turned', 'true');
+    expect(container.querySelector('.card-page__wall-layer')).toHaveAttribute(
+      'aria-hidden',
+      'false',
+    );
+
+    unmount();
+
+    const reloaded = render(<App />);
+
+    expect(
+      screen.getByRole('button', { name: 'Close the Christmas notebook' }),
+    ).toHaveAttribute('aria-expanded', 'true');
+    expect(reloaded.container.querySelector('.page-turn-leaf')).toHaveAttribute(
+      'data-turned',
+      'true',
+    );
+    expect(reloaded.container.querySelector('.card-page__wall-layer')).toHaveAttribute(
+      'aria-hidden',
+      'false',
+    );
+  });
+
+  it('stays on the cover after reloading a notebook that was closed', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Open the Christmas notebook' }));
+    // Toggle closed with the keyboard so the test does not depend on the
+    // opening spring animation having passed the halfway point yet.
+    screen.getByRole('button', { name: 'Close the Christmas notebook' }).focus();
+    await user.keyboard('{Enter}');
+    unmount();
+
+    render(<App />);
+
+    expect(screen.getByRole('button', { name: 'Open the Christmas notebook' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
   });
 
   it('does not show an inline Freedom Wall button on the letter page', () => {

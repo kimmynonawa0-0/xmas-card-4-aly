@@ -13,7 +13,6 @@ import './styles/notebook.css';
 import './styles/notebook-motion.css';
 import './styles/page-turn.css';
 import './styles/freedom-wall.css';
-import './styles/music.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

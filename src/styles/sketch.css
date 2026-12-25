@@ -59,10 +59,6 @@
   background: rgba(245, 234, 215, 0.9);
 }
 
-.app-toolbar .sketch-button {
-  font-size: 1rem;
-}
-
 .sketch-paper {
   position: relative;
   border: 2px solid var(--ink);

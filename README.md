@@ -20,10 +20,10 @@ http://127.0.0.1:5173
 - Shows a closed Christmas notebook cover.
 - Opens like the physical card when you click the cover or drag the lower-left corner.
 - Reveals the inside spread with the ornament garland, layered tree, and letter.
-- Lets you edit the card text inline and save it in this browser.
 - Turns the letter page to a dedicated Freedom Wall page.
 - Shows the Freedom Wall as a shared, one-way vertical feed with the writer’s name and date when Supabase is configured (browser-only fallback otherwise).
-- Plays the background song after the first interaction and shows a pixel-art Christmas crew (Santa, reindeer, snowman, tree, gifts, and more) dancing around the notebook while the music plays.
+- Shows a pixel-art Christmas crew (Santa, reindeer, snowman, tree, gifts, and more) dancing around the notebook as soon as the page opens, and tries to start the background song right away (retrying on the first tap, click, or key press when the browser blocks autoplay).
+- Remembers whether the notebook is open and which page you were on, so reloading the site keeps you where you left off.
 - Supports keyboard open/close and reduced-motion preferences.
 
 ## Scripts

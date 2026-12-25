@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 type PageTurnLeafProps = {
   front: ReactNode;
   back: ReactNode;
+  open: boolean;
   turned: boolean;
   rotateY: MotionValue<number>;
   bend: MotionValue<number>;
@@ -13,6 +14,7 @@ type PageTurnLeafProps = {
 export function PageTurnLeaf({
   front,
   back,
+  open,
   turned,
   rotateY,
   bend,
@@ -22,6 +24,7 @@ export function PageTurnLeaf({
     <motion.div
       className="page-turn-leaf"
       data-turned={turned ? 'true' : 'false'}
+      inert={!open}
       style={{
         rotateY,
         rotateZ: bend,

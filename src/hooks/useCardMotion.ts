@@ -6,6 +6,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react';
+import { loadViewState, saveOpenState } from '../lib/viewState';
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
@@ -29,8 +30,9 @@ type CardMotion = {
 };
 
 export function useCardMotion(): CardMotion {
-  const progress = useMotionValue(0);
-  const [open, setOpen] = useState(false);
+  const [initialOpen] = useState(() => loadViewState().open);
+  const progress = useMotionValue(initialOpen ? 1 : 0);
+  const [open, setOpen] = useState(initialOpen);
   const reduceMotion = useReducedMotion();
 
   const dragging = useRef(false);
@@ -51,6 +53,7 @@ export function useCardMotion(): CardMotion {
   const commitOpen = useCallback(
     (next: boolean) => {
       setOpen(next);
+      saveOpenState(next);
       const target = next ? 1 : 0;
 
       if (reduceMotion) {

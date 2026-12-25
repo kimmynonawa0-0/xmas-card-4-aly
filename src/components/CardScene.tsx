@@ -77,8 +77,8 @@ export function CardScene({
         <div className="card-page card-page--right">
           <div
             className="card-page__wall-layer"
-            aria-hidden={!pageTurn.turned}
-            inert={!pageTurn.turned}
+            aria-hidden={!open || !pageTurn.turned}
+            inert={!open || !pageTurn.turned}
           >
             <FreedomWallPage
               title={content.wallTitle}
@@ -89,6 +89,7 @@ export function CardScene({
           </div>
 
           <PageTurnLeaf
+            open={open}
             turned={pageTurn.turned}
             front={
               <RightPage

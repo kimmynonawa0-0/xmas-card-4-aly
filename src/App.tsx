@@ -1,16 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CardScene } from './components/CardScene';
 import { DeskScene } from './components/DeskScene';
-import { MusicToggle } from './components/MusicToggle';
 import { PixelChristmas } from './components/PixelChristmas';
-import { SketchButton } from './components/SketchButton';
 import { useBackgroundMusic } from './hooks/useBackgroundMusic';
-import {
-  defaultCardContent,
-  loadCardContent,
-  saveCardContent,
-  type CardContent,
-} from './lib/content';
+import { loadCardContent, saveCardContent, type CardContent } from './lib/content';
 import {
   canPostWallNote,
   createWallNote,
@@ -28,9 +21,8 @@ import {
 } from './lib/wallClient';
 
 export default function App() {
-  const { isPlaying, toggle } = useBackgroundMusic();
+  const { isPlaying } = useBackgroundMusic();
   const [content, setContent] = useState<CardContent>(() => loadCardContent());
-  const [editing, setEditing] = useState(false);
   const [notes, setNotes] = useState<WallNote[]>([]);
 
   useEffect(() => {
@@ -134,26 +126,9 @@ export default function App() {
       <DeskScene>
         <PixelChristmas dancing={isPlaying} />
       </DeskScene>
-      <div className="app-toolbar" role="toolbar" aria-label="Card tools">
-        <SketchButton
-          onClick={() => setEditing((value) => !value)}
-        >
-          {editing ? '✓ Done' : '✎ Edit text'}
-        </SketchButton>
-        {editing ? (
-          <SketchButton
-            variant="ghost"
-            onClick={() => setContent(defaultCardContent)}
-          >
-            ↺ Reset
-          </SketchButton>
-        ) : null}
-        <MusicToggle isPlaying={isPlaying} onToggle={toggle} />
-      </div>
-
       <CardScene
         content={content}
-        editing={editing}
+        editing={false}
         onFieldChange={handleFieldChange}
         notes={notes}
         onAddNote={handleAddNote}
